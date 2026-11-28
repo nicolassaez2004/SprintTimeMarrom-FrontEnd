@@ -1,0 +1,50 @@
+{
+ "executado_em": "2026-11-28T18:34:39.912Z",
+ "navegador": "145.0.7632.116",
+ "verificacoes": [
+  {
+   "tarefa": "US28-T04-FE",
+   "tipo": "integração real",
+   "descricao": "painel aberto em 207 ms e filtro trocado em 93 ms durante a extração; atraso máximo do laço de eventos 0 ms",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US28-T04-FE",
+   "tipo": "integração real",
+   "descricao": "reabrir a página retoma o mesmo pedido, sem novo POST",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US28-T04-FE",
+   "tipo": "integração real",
+   "descricao": "download só em pronto, link e SHA-256 iguais aos da API; 11 consultas, nenhuma sobreposta, intervalo mínimo 919 ms",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US28-T04-FE",
+   "tipo": "resposta controlada",
+   "descricao": "falha de comunicação distinta de erro do processamento; tentar de novo não cria pedido",
+   "resultado": "OK"
+  }
+ ],
+ "us28": {
+  "pedido": "888c6c40-4e21-4f8a-9e52-9fa92021b4f5",
+  "atraso_maximo_laco_ms": 0,
+  "painel_abertura_ms": 207,
+  "troca_filtro_ms": 93,
+  "consultas_estado": 11,
+  "intervalos_ms": [
+   5006,
+   919,
+   5011,
+   5007,
+   5007,
+   5005,
+   5007,
+   5006,
+   5006,
+   5006
+  ]
+ },
+ "erros_de_pagina": []
+}

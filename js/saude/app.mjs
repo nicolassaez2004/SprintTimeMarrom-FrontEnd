@@ -2,7 +2,7 @@
 import { consultarSaude } from './cliente.mjs';
 import { API_BASE } from '../comum/config.mjs';
 import { escapar as h, numero, percentual, hojeSP, horario } from '../comum/formatacao.mjs';
-import { DETALHES, SERVICOS, estadoAtual, minutosTexto, semMedicao, servicosAfetados, situacaoMeta, taxaPrincipal, validarMes } from './modelo.mjs';
+import { DETALHES, SERVICOS, estadoAtual, evidencia, minutosTexto, semMedicao, servicosAfetados, servicosSemEvidencia, situacaoMeta, taxaPrincipal, validarMes } from './modelo.mjs';
 
 const el = id => document.getElementById(id);
 const mesAtual = hojeSP().slice(0, 7);
@@ -14,7 +14,7 @@ el('mes').value = /^\d{4}-\d{2}$/.test(parametros.get('mes') || '') && parametro
 
 const nomeMes = mes => new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${mes}-15T12:00Z`));
 const dataHora = instante => horario(instante, true);
-const CLASSES = { OK: 'ok', FALHA: 'bad', SEM_MEDICAO: 'unknown', ATENDIDA: 'ok', NAO_ATENDIDA: 'bad', INDEFINIDA: 'unknown' };
+const CLASSES = { OK: 'ok', FALHA: 'bad', SEM_MEDICAO: 'unknown', DESATUALIZADO: 'unknown', ORIGEM: 'unknown', INDETERMINADO: 'unknown', ATENDIDA: 'ok', NAO_ATENDIDA: 'bad', INDEFINIDA: 'unknown' };
 
 function mostrarErro(mensagem) {
   el('erro-texto').textContent = mensagem;
@@ -53,16 +53,20 @@ function renderizar(relatorio) {
   el('consultado').textContent = `Consultado em ${dataHora(consultadoEm)} · Horários de São Paulo`;
 
   const afetados = servicosAfetados(relatorio);
+  const desconhecidos = servicosSemEvidencia(relatorio);
+  const avisoDesconhecidos = desconhecidos.length
+    ? `<p><strong>Sem medição atual ou no período:</strong> ${h(desconhecidos.join(', '))}. A situação atual desses serviços é desconhecida.</p>` : '';
   const resumo = el('resumo');
   if (semMedicao(relatorio)) {
     resumo.className = 'message warning';
     resumo.innerHTML = '<p><strong>Não há medições neste período.</strong> A disponibilidade de todos os serviços é desconhecida; isso não indica que estavam funcionando.</p>';
   } else if (!afetados.length) {
     resumo.className = 'message info';
-    resumo.innerHTML = '<p><strong>Nenhum serviço com falha registrada neste período.</strong> Isso vale para o que foi medido; minutos sem sondagem continuam desconhecidos.</p>';
+    resumo.className = desconhecidos.length ? 'message warning' : 'message info';
+    resumo.innerHTML = `<p><strong>Nenhum serviço com falha registrada neste período.</strong> Isso vale para o que foi medido; minutos sem sondagem continuam desconhecidos.</p>${avisoDesconhecidos}`;
   } else {
     resumo.className = 'message error';
-    resumo.innerHTML = `<div><h2>Serviços afetados</h2><ul class="affected">${afetados.map(a => `<li><strong>${h(a.nome)}</strong>: ${h(a.atual.codigo === 'FALHA' ? a.atual.texto.toLowerCase() : a.atual.codigo === 'OK' ? 'funcionando na última medição' : a.atual.texto.toLowerCase())}${a.atual.ultima ? ` (${dataHora(a.atual.ultima.instante)})` : a.atual.desde ? ` desde ${dataHora(a.atual.desde)}` : ''}${a.incidentes ? ` · ${numero(a.incidentes)} ${a.incidentes === 1 ? 'incidente' : 'incidentes'} no período` : ''}</li>`).join('')}</ul></div>`;
+    resumo.innerHTML = `<div><h2>Serviços afetados</h2><ul class="affected">${afetados.map(a => `<li><strong>${h(a.nome)}</strong>: ${h(a.atual.texto.toLowerCase())}${a.atual.ultima ? ` (${dataHora(a.atual.ultima.instante)})` : a.atual.desde ? ` desde ${dataHora(a.atual.desde)}` : ''}${a.incidentes ? ` · ${numero(a.incidentes)} ${a.incidentes === 1 ? 'incidente' : 'incidentes'} no período` : ''}</li>`).join('')}</ul>${avisoDesconhecidos}</div>`;
   }
 
   el('servicos').innerHTML = SERVICOS.map(({ chave, nome, descricao }) => cartao(chave, nome, descricao, relatorio)).join('');
@@ -73,10 +77,16 @@ function renderizar(relatorio) {
 
 function cartao(chave, nome, descricao, relatorio) {
   const servico = relatorio.servicos[chave];
-  const atual = estadoAtual(chave, servico), meta = situacaoMeta(servico, relatorio), taxa = taxaPrincipal(chave, servico);
-  const ultima = atual.ultima
-    ? `Última sondagem: ${dataHora(atual.ultima.instante)} · ${h(DETALHES[atual.ultima.detalhe] ?? atual.ultima.detalhe)}${Number.isFinite(atual.ultima.latencia_ms) ? ` · ${numero(atual.ultima.latencia_ms)} ms` : ''}`
-    : atual.desde ? `Desde ${dataHora(atual.desde)} · causa registrada: ${h(atual.causa ?? 'não informada')}` : '';
+  const atual = estadoAtual(chave, servico, relatorio), meta = situacaoMeta(servico, relatorio), taxa = taxaPrincipal(chave, servico);
+  const prova = evidencia(chave, servico);
+  const u = atual.ultima;
+  const detalheUltima = u && (chave === 'COLETA'
+    ? `${h(u.estado)}${u.detalhe ? ` · ${h(u.detalhe)}` : ''}`
+    : `${h(DETALHES[u.detalhe] ?? u.detalhe)}${Number.isInteger(u.status_http) && u.detalhe !== 'OK' ? ` (HTTP ${u.status_http})` : ''}${Number.isFinite(u.latencia_ms) ? ` · ${numero(u.latencia_ms)} ms` : ''}`);
+  const ultima = [
+    atual.desde ? `Lacuna aberta desde ${dataHora(atual.desde)} · causa registrada: ${h(atual.causa ?? 'não informada')}` : '',
+    u ? `${chave === 'COLETA' ? 'Último ciclo registrado' : 'Última sondagem registrada'}: ${dataHora(u.instante)} · ${detalheUltima}` : '',
+  ].filter(Boolean).join('<br>');
   const linhas = chave === 'COLETA'
     ? [['Ciclos esperados', numero(servico.ciclos_esperados)], ['Ciclos registrados', numero(servico.ciclos_registrados)],
        ['Falhas nossas', numero(servico.falhas_proprias)], ['Falhas da origem (excluídas)', numero(servico.falhas_fonte_excluidas)],
@@ -86,7 +96,8 @@ function cartao(chave, nome, descricao, relatorio) {
        ['Faixa possível no mês', servico.limite_inferior === null ? '—' : `${percentual(servico.limite_inferior)} a ${percentual(servico.limite_superior)}`]];
   return `<article class="panel service-card" aria-labelledby="titulo-${chave}">
     <div class="service-top"><div><h3 id="titulo-${chave}">${h(nome)}</h3><p class="muted">${h(descricao)}</p></div><span class="state ${CLASSES[atual.codigo]}">${h(atual.texto)}</span></div>
-    <p class="service-rate"><span class="rate-value">${percentual(taxa.valor)}</span><span class="muted">${chave === 'COLETA' ? 'ciclos com sucesso' : 'disponibilidade observada'} · ${h(taxa.base)}</span></p>
+    <p class="service-rate"><span class="rate-value">${prova?.codigo === 'SEM_EVIDENCIA' ? 'Desconhecida' : percentual(taxa.valor)}</span><span class="muted">${chave === 'COLETA' ? 'ciclos com sucesso' : 'disponibilidade observada'} · ${h(taxa.base)}${prova?.codigo === 'SEM_EVIDENCIA' && Number.isFinite(taxa.valor) ? ` · taxa conservadora da API: ${percentual(taxa.valor)}` : ''}</span></p>
+    ${prova ? `<p class="meta unknown"><strong>${h(prova.texto)}</strong></p>` : ''}
     <p class="meta ${CLASSES[meta.codigo]}"><strong>${h(meta.texto)}</strong>${meta.motivo ? `<span>${h(meta.motivo)}</span>` : ''}</p>
     <dl class="service-data">${linhas.map(([t, v]) => `<div><dt>${h(t)}</dt><dd>${v}</dd></div>`).join('')}</dl>
     ${ultima ? `<p class="source-note">${ultima}</p>` : ''}

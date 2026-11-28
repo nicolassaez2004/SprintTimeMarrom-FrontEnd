@@ -6,3 +6,4 @@
 .model-panel h3{font-size:13px;margin-bottom:8px}.limits{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--muted);font-size:11px;line-height:1.7}
 .report-details{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.versions{display:grid;gap:12px;margin:16px 0 0}.versions div{display:grid;gap:3px}code{font-size:11px}
 @media(max-width:800px){.report-details{grid-template-columns:1fr}.sample{grid-template-columns:repeat(2,minmax(0,1fr))}.interval-cell{min-width:120px}}
+.controls{margin:14px 0 0}.controls summary{cursor:pointer;font-size:12px;font-weight:600}.controls p{font-size:11px;margin:8px 0}

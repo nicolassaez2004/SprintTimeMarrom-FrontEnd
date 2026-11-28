@@ -45,7 +45,17 @@ export function validarPedido(corpo, base, idEsperado) {
   return { id: corpo.id, estado: corpo.estado, linha: corpo.linha, formato: corpo.formato,
     periodo: { inicio: corpo.periodo.inicio, fim: corpo.periodo.fim }, solicitado_em: corpo.solicitado_em,
     mensagem: corpo.estado === 'erro' ? (texto(corpo.mensagem) ? corpo.mensagem : ESTADOS.erro.texto) : null,
+    tentativas: Number.isSafeInteger(corpo.tentativas) && corpo.tentativas >= 0 ? corpo.tentativas : null,
     progresso, arquivo };
+}
+
+// Texto do estado: "aguardando" depois de uma tentativa interrompida ou com falha não é "ainda não processado".
+export function descricaoEstado(p) {
+  if (p.mensagem) return p.mensagem;
+  if (p.estado === 'aguardando' && p.tentativas > 0) {
+    return `Aguardando nova tentativa no servidor (${p.tentativas} ${p.tentativas === 1 ? 'tentativa anterior' : 'tentativas anteriores'}). O pedido continua registrado.`;
+  }
+  return ESTADOS[p.estado].texto;
 }
 
 // Dias civis de São Paulo (UTC−03:00, sem horário de verão desde 2019); o último dia é inclusivo.
