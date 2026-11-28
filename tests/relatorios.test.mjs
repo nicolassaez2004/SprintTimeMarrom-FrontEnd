@@ -72,3 +72,57 @@ test('cliente consulta /api/relatorios/associacoes?mes e repassa situação ou e
   await assert.rejects(consultarRelatorio('http://api.test', '2025-01', { fetchImpl: async () => { throw new TypeError('rede'); } }), /conectar/);
   assert.throws(() => validarMes('2025-1'), /AAAA-MM/);
 });
+
+// Revisão US21-T04-FE: sinais, precisão, zero × ausência, controles categóricos e motivos reais.
+import { classificarCoeficientes, formatarValor, motivoInvalido } from '../js/relatorios/modelo.mjs';
+
+test('formatação preserva sinal e precisão útil e distingue zero de ausência', () => {
+  assert.equal(formatarValor(2.1776), '2,18');
+  assert.equal(formatarValor(-3.456), '-3,46');
+  assert.equal(formatarValor(0), '0,00');
+  assert.equal(formatarValor(0.0042), '0,0042');   // não vira "0,00"
+  assert.equal(formatarValor(-0.0042), '-0,0042'); // sinal preservado
+  assert.equal(formatarValor(null), '—');
+  assert.equal(formatarValor(undefined), '—');
+  assert.equal(formatarValor(Number.NaN), '—');
+});
+
+test('leitura com coeficiente negativo, positivo e intervalo que cruza zero', () => {
+  const negativo = leituraCoeficiente('velocidade_kmh', { coeficiente: -1.5, ic95: [-2.1, -0.9] }, 's', formatarValor);
+  assert.match(negativo, /1,50 s menor/);
+  assert.match(negativo, /-2,10 a -0,90 s/);
+  const positivo = leituraCoeficiente('chuva_10mm', { coeficiente: 0.004, ic95: [0.001, 0.007] }, 's', formatarValor);
+  assert.match(positivo, /0,004 s maior/);
+  const cruza = leituraCoeficiente('chuva_10mm', { coeficiente: 0, ic95: [-0.5, 0.5] }, 's', formatarValor);
+  assert.match(cruza, /inclui zero: não há associação clara/);
+  for (const t of [negativo, positivo, cruza]) assert.doesNotMatch(t, /\bcausou|\bprovoca|\bdevido a|\bculpa/i);
+});
+
+test('controles categóricos do backend ficam separados, com categoria de referência', () => {
+  const coef = c => ({ coeficiente: c, erro_padrao: 1, ic95: [c - 1, c + 1], p_valor: 0.5 });
+  const grupos = classificarCoeficientes({
+    intercepto: coef(10), chuva_10mm: coef(2), velocidade_kmh: coef(-1),
+    "linha_sentido=('8000', '1')": coef(3), 'infra_classificacao=CORREDOR': coef(-4), 'mes_calendario=05': coef(0),
+  }, { linha_sentido: ['8000', '0'], infra_classificacao: 'VIA', mes_calendario: '01' });
+  assert.deepEqual(grupos.principais.map(p => p.nome), ['chuva_10mm', 'velocidade_kmh']);
+  assert.equal(grupos.intercepto.coeficiente, 10);
+  assert.deepEqual(grupos.controles.map(c => [c.rotulo, c.nivel, c.referencia]), [
+    ['Linha e sentido', '8000 · sentido 1', '8000 · sentido 0'],
+    ['Infraestrutura do trecho', 'CORREDOR', 'VIA'],
+    ['Mês do ano', '05', '01'],
+  ]);
+  // A escala do gráfico ignora controles: um controle grande não esmaga o intervalo da chuva.
+  const escala = escalaIntervalos({ chuva_10mm: coef(2), 'infra_classificacao=CORREDOR': coef(-400) });
+  assert.ok(escala.min > -10);
+});
+
+test('campo ausente no relatório publicado e análise inválida não viram coeficientes', () => {
+  const semAmostra = structuredClone(publicado); delete semAmostra.resultado.modelos.principal.observacoes;
+  assert.throws(() => validarPublicado(semAmostra, '2025-01'), /inválida/);
+  const coefNulo = structuredClone(publicado); coefNulo.resultado.modelos.principal.coeficientes.chuva_10mm.coeficiente = null;
+  assert.throws(() => validarPublicado(coefNulo, '2025-01'), /inválida/);
+  assert.match(motivoInvalido('MATRIZ_SEM_POSTO_COMPLETO_OU_GRAUS_DE_LIBERDADE'), /não puderam ser separadas/);
+  assert.match(motivoInvalido('ERRO_AJUSTE: LinAlgError'), /ajuste do modelo falhou/);
+  assert.equal(motivoInvalido('Registro inconsistente ou análise não liberada.'), 'Registro inconsistente ou análise não liberada.');
+  assert.equal(motivoInvalido(null), 'motivo não informado');
+});

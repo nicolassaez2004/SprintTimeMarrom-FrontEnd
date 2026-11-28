@@ -333,3 +333,16 @@ test('"pronto" e o download só aparecem com a resposta pronto correspondente', 
   assert.notEqual(amb.els['estado-extracao'].textContent, 'Pronto');
   assert.equal(amb.els['baixar-extracao'].atributos.href, undefined);
 });
+
+// Revisão US28-T04-FE: "aguardando" depois de tentativa com falha não é "ainda não processado".
+import { descricaoEstado } from '../js/brutos/extracao-modelo.mjs';
+
+test('aguardando nova tentativa mostra as tentativas do servidor; primeira espera mantém o texto original', () => {
+    const primeira = validarPedido({ ...real.aguardando, tentativas: 0 }, BASE);
+  assert.equal(descricaoEstado(primeira), 'Pedido recebido e ainda não processado.');
+  const retomada = validarPedido({ ...real.aguardando, tentativas: 1 }, BASE);
+  assert.match(descricaoEstado(retomada), /nova tentativa no servidor \(1 tentativa anterior\)/);
+  const semCampo = validarPedido({ ...real.aguardando, tentativas: undefined }, BASE);
+  assert.equal(semCampo.tentativas, null);
+  assert.equal(descricaoEstado(validarPedido(real.erro, BASE)), real.erro.mensagem);
+});

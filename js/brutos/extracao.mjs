@@ -3,7 +3,7 @@
 import { API_BASE } from '../comum/config.mjs';
 import { numero } from '../comum/formatacao.mjs';
 import { consultarExtracao, PedidoNaoEncontrado, solicitarExtracao } from './extracao-cliente.mjs';
-import { corpoSolicitacao, ESTADOS, FINAIS } from './extracao-modelo.mjs';
+import { corpoSolicitacao, descricaoEstado, ESTADOS, FINAIS } from './extracao-modelo.mjs';
 import { tamanhoArquivo } from './modelo.mjs';
 
 export const INTERVALO_EXTRACAO_MS = 5000;
@@ -48,7 +48,7 @@ export function instalarExtracao({ base = API_BASE, intervaloMs = INTERVALO_EXTR
     const estado = el('estado-extracao');
     estado.textContent = ESTADOS[p.estado].rotulo;
     estado.setAttribute('data-estado', p.estado);
-    el('descricao-estado').textContent = p.mensagem ?? ESTADOS[p.estado].texto;
+    el('descricao-estado').textContent = descricaoEstado(p);
     el('extracao-id').textContent = p.id;
     el('extracao-linha').textContent = p.linha;
     el('extracao-periodo').textContent = `${dataHora(p.periodo.inicio)} a ${dataHora(p.periodo.fim)} (fim exclusivo)`;

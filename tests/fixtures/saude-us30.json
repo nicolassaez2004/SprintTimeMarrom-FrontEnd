@@ -126,7 +126,14 @@
       "http_5xx_da_fonte": 40
      },
      "sucessos": 80,
-     "sucessos_sem_veiculos": 0
+     "sucessos_sem_veiculos": 0,
+     "ultima_medicao": {
+      "categoria": "falha_fonte",
+      "detalhe": "SPTRANS_HTTP_503",
+      "estado": "FALHA",
+      "instante": "2026-11-10T15:59:30+00:00",
+      "no_periodo": true
+     }
     },
     "PAINEL": {
      "denominador_observado": 60,
@@ -266,7 +273,8 @@
      "percentual_maximo": null,
      "regras_aplicadas": {},
      "sucessos": 0,
-     "sucessos_sem_veiculos": 0
+     "sucessos_sem_veiculos": 0,
+     "ultima_medicao": null
     },
     "PAINEL": {
      "denominador_observado": 40320,
@@ -406,7 +414,8 @@
      "percentual_maximo": null,
      "regras_aplicadas": {},
      "sucessos": 0,
-     "sucessos_sem_veiculos": 0
+     "sucessos_sem_veiculos": 0,
+     "ultima_medicao": null
     },
     "PAINEL": {
      "denominador_observado": 0,

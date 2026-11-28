@@ -28,3 +28,31 @@ Testes automáticos novos em [tests/extracoes.test.mjs](../tests/extracoes.test.
 `node --test "tests/**/*.test.mjs"` → 208 testes, sem falhas.
 
 Nenhum defeito foi encontrado. O código de acompanhamento não precisou de mudança.
+
+## Revisão de 28/11/2026
+
+**Integração real**, registrada em
+[us28-real.json](evidencias/review-us21-us28-us30/us28-real.json). Ambiente: Chrome headless;
+API waitress em `:5000`; worker `python -m app.jobs --tipo EXTRACAO_BRUTOS`; MySQL 8.0.46
+isolado com brutos sintéticos de out/2026 e 90 dias de indicadores.
+
+- Pedido feito pela tela: CSV da linha 99516, de 02/10 até o último dia escolhido. O pedido seguiu
+  aguardando → processando, com progresso só quando o servidor informou, até pronto.
+- Durante a geração, `series.html` abriu com resultado em 207 ms e a troca de sentido levou 93 ms;
+  atraso máximo do laço de eventos: 0 ms.
+- Reabrir `brutos.html` sem o código na URL retomou o mesmo pedido, sem novo POST.
+- O download só apareceu em `pronto`; link e SHA-256 iguais aos de `GET /api/extracoes/{id}`.
+- Foram 11 consultas de estado, nenhuma sobreposta, a cada 5,0 s. A exceção foi a consulta
+  imediata ao reabrir.
+
+**Resposta controlada.** Com a API inacessível, a tela mostra falha de comunicação ("o pedido
+continua registrado; nenhuma nova extração será criada"), distinta do estado `erro` do
+processamento, e não envia POST. Os demais estados difíceis (erro após tentativas, resposta
+atrasada de outro pedido, 503 com nova tentativa) estão em `tests/extracoes.test.mjs`.
+
+**Correção.** Depois de uma tentativa interrompida, o backend volta o pedido para `aguardando` com
+`tentativas > 0`. A tela dizia "ainda não processado"; agora diz "Aguardando nova tentativa no
+servidor (N tentativas anteriores)". Novo teste em `tests/extracoes.test.mjs`.
+
+Não há aviso por e-mail. A interface mostra o estado enquanto a página está aberta ou quando é
+reaberta.

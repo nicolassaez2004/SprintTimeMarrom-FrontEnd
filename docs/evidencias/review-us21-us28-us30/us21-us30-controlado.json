@@ -1,0 +1,55 @@
+{
+ "executado_em": "2026-11-28T18:15:50.837Z",
+ "navegador": "145.0.7632.116",
+ "verificacoes": [
+  {
+   "tarefa": "US21-T04-FE",
+   "tipo": "resposta controlada (corpo real)",
+   "descricao": "publicado: mês, coeficiente, IC95%, amostra e linguagem de associação",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US21-T04-FE",
+   "tipo": "resposta controlada DERIVADA",
+   "descricao": "controles categóricos separados; sinal, zero e coeficiente pequeno preservados",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US21-T04-FE",
+   "tipo": "resposta controlada (corpo real)",
+   "descricao": "sem relatório (404), inválido (409), 503 e falha de conexão sem coeficientes",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US21-T04-FE",
+   "tipo": "resposta controlada com atraso",
+   "descricao": "resposta atrasada de janeiro não substitui fevereiro selecionado",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US30-T03B",
+   "tipo": "resposta controlada (corpo real)",
+   "descricao": "mês parcial: falha da API, lacuna da coleta e painel OK separados; meta sem conclusão",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US30-T03B",
+   "tipo": "resposta controlada (corpo real)",
+   "descricao": "mês encerrado: meta atendida/não atendida só com a API; coleta sem ciclos é desconhecida, não 0% nem 100%",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US30-T03B",
+   "tipo": "resposta controlada DERIVADA",
+   "descricao": "sem sondagem no mês e medição antiga aparecem como desconhecidas, com o horário recebido",
+   "resultado": "OK"
+  },
+  {
+   "tarefa": "US30-T03B",
+   "tipo": "resposta controlada",
+   "descricao": "falha ao consultar /saude é erro de atualização; nenhum serviço anunciado como saudável",
+   "resultado": "OK"
+  }
+ ],
+ "erros_de_pagina": []
+}
