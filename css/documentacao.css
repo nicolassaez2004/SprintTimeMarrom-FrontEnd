@@ -1,0 +1,40 @@
+/* Documentação: texto para ler, não painel. Seções separadas por linha, largura de leitura. */
+.doc-secao { padding: 26px 0; border-top: 1px solid var(--border); }
+.doc-secao > * { max-width: 860px; }
+.faixa + .doc-secao { border-top: 0; padding-top: 4px; }
+.doc-secao > h2 { margin-bottom: 14px; }
+.doc-secao > p { max-width: 72ch; color: var(--text); font-size: 15px; line-height: 1.6; }
+.doc-secao a { color: var(--brown); text-decoration: underline; text-underline-offset: 3px; }
+.doc-secao a:hover { color: var(--brown-dark); }
+
+.doc-caminhos { display: grid; gap: 0; margin: 0; }
+.doc-caminhos > div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.doc-caminhos dt { font-weight: 600; }
+.doc-caminhos dd { margin: 0; color: var(--muted); line-height: 1.5; }
+
+.doc-passos { margin: 0; padding-left: 22px; display: grid; gap: 12px; max-width: 72ch; line-height: 1.6; }
+.doc-passos li::marker { color: var(--brown); font-weight: 700; }
+.doc-nota { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--brown); background: var(--brown-soft); font-size: 14px; }
+
+.doc-links { margin: 14px 0 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.5; }
+.doc-secao code, .doc-tabela code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 14px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+
+.doc-ficha { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0 0 18px; }
+.doc-ficha > div { display: contents; }
+.doc-ficha dt { color: var(--muted); }
+.doc-ficha dd { margin: 0; font-weight: 600; }
+
+.doc-tabela { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.doc-tabela table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc-tabela th, .doc-tabela td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.doc-tabela thead th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+.doc-tabela tbody tr:last-child > * { border-bottom: 0; }
+.doc-tabela tbody th { white-space: nowrap; font-weight: 400; }
+.doc-tabela td:nth-child(2) { white-space: nowrap; color: var(--muted); }
+.doc-tabela td span { color: var(--muted); }
+
+@media (max-width: 800px) {
+  .doc-caminhos > div { grid-template-columns: 1fr; gap: 4px; }
+  .doc-ficha { grid-template-columns: 1fr; }
+  .doc-ficha dd { margin-bottom: 8px; }
+}

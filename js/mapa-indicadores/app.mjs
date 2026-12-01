@@ -127,7 +127,7 @@ async function consultar({ resetar = false, redes = false, mais = false } = {}) 
     let f = filtros();
     parametrosMapa(f, pagina, { exigirRede: false });
     if (!f.versao_gtfs_id || redes) {
-      if (!mais) { paginaRedes = 1; form.elements.versao_gtfs_id.replaceChildren(new Option('Selecione uma rede', '')); }
+      if (!mais) { paginaRedes = 1; form.elements.versao_gtfs_id.replaceChildren(new Option('Escolhida automaticamente', '')); }
       else paginaRedes += 1;
       const catalogo = await buscarRedes(API_BASE, f, paginaRedes, { signal: atual.signal });
       if (controle !== atual || atual.signal.aborted) return;
@@ -135,10 +135,19 @@ async function consultar({ resetar = false, redes = false, mais = false } = {}) 
       el('mais-redes').hidden = !catalogo.mais;
       const seletor = form.elements.versao_gtfs_id;
       if ([...seletor.options].some(o => o.value === f.versao_gtfs_id)) seletor.value = f.versao_gtfs_id;
-      if (!seletor.value && seletor.options.length === 2) seletor.value = seletor.options[1].value;
-      el('estado-redes').textContent = seletor.options.length > 1 ? 'Redes encontradas nos indicadores publicados. Escolha uma versão para fixar a geometria.' : 'Nenhuma rede com indicadores encontrada para estes filtros.';
+      // Sem escolha manual válida, vale a rede mais recente: as redes chegam na ordem dos
+      // indicadores publicados, do mais antigo para o mais recente.
+      if (!seletor.value && seletor.options.length > 1) seletor.value = seletor.options[seletor.options.length - 1].value;
+      const encontradas = seletor.options.length - 1;
+      el('estado-redes').textContent = encontradas > 0
+        ? `Usando a rede mais recente com indicadores no período (${encontradas} encontrada${encontradas > 1 ? 's' : ''}). Troque acima se precisar de outra.`
+        : 'Nenhuma rede com indicadores publicados para estes filtros.';
       f = filtros();
-      if (!f.versao_gtfs_id) { salvarEndereco(); return; }
+      if (!f.versao_gtfs_id) {
+        el('vazio-mapa').textContent = 'Não há indicadores publicados para estes filtros. Mude o período, o indicador ou o sentido.';
+        el('vazio-mapa').hidden = false;
+        salvarEndereco(); return;
+      }
     }
     const resposta = await buscarMapa(API_BASE, f, pagina, { signal: atual.signal });
     if (controle !== atual || atual.signal.aborted) return;
@@ -170,7 +179,10 @@ form.addEventListener('submit', e => { e.preventDefault(); void consultar({ rese
 form.addEventListener('change', e => {
   if (e.target.name === 'escopo') { form.elements.codigo.value = ''; el('base-agregacao').hidden = !territorial(form.elements.escopo.value); }
   if (form.elements.tipo.value !== ultimoTipo) { ultimoTipo = form.elements.tipo.value; preencherCortes(cortesPadrao(ultimoTipo)); }
-  void consultar({ resetar: true });
+  // Período, indicador, sentido ou linha novos podem ter outra rede: a escolha é refeita
+  // (uma escolha manual que continue válida é mantida).
+  const redes = ['inicio', 'fim', 'tipo', 'sentido', 'linha'].includes(e.target.name);
+  void consultar({ resetar: true, redes });
 });
 form.addEventListener('reset', e => { e.preventDefault(); history.replaceState(null, '', location.pathname); restaurar(); void consultar({ redes: true }); });
 el('buscar-redes').addEventListener('click', () => { void consultar({ redes: true, resetar: true }); });

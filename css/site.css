@@ -1,18 +1,27 @@
-/* Página inicial: a navegação lateral alterna as seções sem recarregar. */
-.crumb { display: none; }
-body:has(#painel-mapa:not([hidden])) .crumb-mapa,
-body:has(#painel-qualidade:not([hidden])) .crumb-qualidade,
-body:has(#painel-acervo:not([hidden])) .crumb-acervo { display: inline; }
+/* Página inicial: o menu alterna as seções (Ônibus ao vivo, Qualidade, Acervo) sem recarregar. */
 #erro-site { margin-top: 16px; }
 
-/* O mapa ocupa toda a área de trabalho, abaixo da barra superior. */
-#painel-mapa { margin: -34px -42px 0; }
-#mapa-incorporado {
-  display: block;
-  width: 100%;
-  height: max(730px, calc(100dvh - 67px));
-  border: 0;
+/* Abertura: a frase e os quatro atalhos das tarefas principais; o mapa ao vivo vem logo abaixo. */
+.faixa-inicio { margin-bottom: 0; padding-top: 56px; padding-bottom: 48px; }
+.faixa-inicio h1 { max-width: 18ch; font-size: 46px; line-height: 1.08; letter-spacing: -0.025em; }
+.atalhos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.atalho { display: grid; gap: 4px; align-content: start; min-height: 132px; padding: 20px; border: 1px solid #334155; border-radius: 12px; background: #1e293b; color: #e2e8f0; transition: border-color var(--ease), background var(--ease), transform var(--ease); }
+.atalho:hover { border-color: #38bdf8; background: #233148; text-decoration: none; transform: translateY(-2px); }
+.atalho:focus-visible { outline-color: #38bdf8; }
+.atalho-icone { width: 26px; height: 26px; margin-bottom: 14px; color: #7dd3fc; }
+.atalho strong { color: #fff; font-size: 18px; }
+.atalho span { color: #94a3b8; font-size: 15px; }
+
+/* Mapa ao vivo em largura total, logo abaixo da abertura. */
+#painel-mapa { margin: 0; }
+#mapa-incorporado { display: block; width: 100%; height: max(760px, 100dvh); border: 0; }
+
+@media (max-width: 960px) { .atalhos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .faixa-inicio { padding-top: 32px; padding-bottom: 28px; }
+  .faixa-inicio h1 { font-size: 32px; }
+  .atalho { min-height: 0; padding: 16px; }
+  .atalho-icone { margin-bottom: 8px; }
+  #mapa-incorporado { height: max(680px, calc(100dvh - 58px)); }
 }
-@media (max-width: 1150px) { #painel-mapa { margin: -34px -26px 0; } }
-@media (max-width: 800px) { #painel-mapa { margin: -25px -22px 0; } }
-@media (max-width: 420px) { #painel-mapa { margin: -22px -15px 0; } }
+@media (max-width: 420px) { .atalhos { grid-template-columns: 1fr; } }

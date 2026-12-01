@@ -39,7 +39,7 @@ export function criarMapa(elemento) {
     const L = await carregarLeaflet();
     if (atual !== sequencia) return;
     if (!mapa) {
-      mapa = L.map(elemento, { preferCanvas: false, maxZoom: 19 }).setView([-23.55, -46.63], 12);
+      mapa = L.map(elemento, { preferCanvas: false, maxZoom: 19, attributionControl: false }).setView([-23.55, -46.63], 12);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }).addTo(mapa);
