@@ -1,6 +1,7 @@
 /* Documentação: texto para ler, não painel. Seções separadas por linha, largura de leitura. */
-.doc-secao { max-width: 860px; padding: 26px 0; border-top: 1px solid var(--border); }
-.doc-secao:first-of-type { border-top: 0; padding-top: 6px; }
+.doc-secao { padding: 26px 0; border-top: 1px solid var(--border); }
+.doc-secao > * { max-width: 860px; }
+.faixa + .doc-secao { border-top: 0; padding-top: 4px; }
 .doc-secao > h2 { margin-bottom: 14px; }
 .doc-secao > p { max-width: 72ch; color: var(--text); font-size: 15px; line-height: 1.6; }
 .doc-secao a { color: var(--brown); text-decoration: underline; text-underline-offset: 3px; }

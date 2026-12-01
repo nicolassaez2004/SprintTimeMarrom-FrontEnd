@@ -41,7 +41,7 @@ select:disabled { color:#94a3b8; }
 .map-frame { isolation:isolate; height:min(66vh,650px); min-height:420px; position:relative; overflow:hidden; border:1px solid var(--border); border-radius:8px; background:#e2e8f0; }
 #map { position:absolute; inset:0; z-index:1; }
 .leaflet-container { background:#e2e8f0; font:inherit; }
-.leaflet-control-attribution { font-size:13px!important; }
+
 .map-message { position:absolute; z-index:500; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px; background:#f7f8faef; text-align:center; padding:24px; }
 .map-message[hidden] { display:none; }
 .map-message strong,.map-message #message-title { color:var(--text); font-size:15px; font-weight:600; }
@@ -133,3 +133,11 @@ select:disabled { color:#94a3b8; }
 /* A mensagem do mapa usa a classe "loading" do seu próprio estado; não é o bloco de carregamento da base. */
 .map-message.loading { margin: 0; padding: 24px; border: 0; border-radius: 0; background: #f8fafcef; }
 .map-message.loading::before { content: none; }
+
+
+/* Mesma largura de conteúdo do resto do site (css/base.css) e caixas de filtro da mesma altura. */
+.page-shell { width: min(1240px, calc(100% - 64px)); max-width: none; padding: 0; }
+.line-filter summary { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 70px; padding-right: 36px; }
+.line-filter summary::after { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); margin: 0; }
+.color-filter, .view-filter, .moment-filter { min-height: 70px; }
+@media (max-width: 860px) { .page-shell { width: calc(100% - 32px); } }

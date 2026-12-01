@@ -102,7 +102,7 @@ import {
   function initializeMap() {
     if (!window.L) throw new Error('MAP_LIBRARY_UNAVAILABLE');
     map = L.map(mapElement, {
-      zoomControl: false, preferCanvas: true, maxZoom: 19,
+      zoomControl: false, attributionControl: false, preferCanvas: true, maxZoom: 19,
       zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 120, wheelDebounceTime: 60,
     }).setView([-23.56, -46.63], 10);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {

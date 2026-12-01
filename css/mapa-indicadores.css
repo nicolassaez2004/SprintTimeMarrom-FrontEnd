@@ -81,3 +81,5 @@ footer { font-size: 14px; }
 .ajuste-faixas #cores-mapa fieldset { margin-top: 6px; padding-top: 0; border-top: 0; }
 .metodo-mapa.como-ler > div > p { margin-top: 0; margin-bottom: 10px; }
 @media (max-width: 600px) { .mapa-filtros .acoes-mapa .button { flex: 1; } }
+
+.credito-mapa { margin: 6px 0 0; color: var(--muted); font-size: 13px; }

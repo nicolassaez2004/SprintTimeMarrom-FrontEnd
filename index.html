@@ -19,52 +19,54 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <aside class="sidebar" id="menu-principal">
-    <div class="sidebar-topo">
-      <a class="brand" href="./" aria-label="Observa SP, início">
-        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 3v8m8-8v8M8 19v2m8-2v2"/><circle cx="8.5" cy="15.5" r=".7"/><circle cx="15.5" cy="15.5" r=".7"/></svg></span>
-        <span>observa<span class="brand-sp">sp</span><small>Auditoria cidadã do transporte</small></span>
-      </a>
+  <header class="topo" id="menu-principal">
+    <div class="topo-interno">
+      <a class="brand" href="./" aria-label="Observa SP, início"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 3v8m8-8v8M8 19v2m8-2v2"/><circle cx="8.5" cy="15.5" r=".7"/><circle cx="15.5" cy="15.5" r=".7"/></svg></span><span>observa<span class="brand-sp">sp</span></span></a>
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+      <nav id="navegacao" class="navegacao" aria-label="Navegação principal">
+        <ul class="nav-topo">
+          <li><a class="nav-link" href="#mapa" data-aba="mapa" aria-controls="painel-mapa">Ônibus ao vivo</a></li>
+          <li class="nav-item-grupo"><details class="nav-menu"><summary>Dados abertos</summary><ul class="nav-sub">
+            <li><a class="nav-link" href="documentacao.html">Documentação</a></li>
+            <li><a class="nav-link" href="brutos.html">Baixar dados</a></li>
+            <li><a class="nav-link" href="series.html">Histórico por linha</a></li>
+            <li><a class="nav-link" href="#acervo" data-aba="acervo" aria-controls="painel-acervo">Acervo oficial</a></li>
+          </ul></details></li>
+          <li class="nav-item-grupo"><details class="nav-menu"><summary>Coleta</summary><ul class="nav-sub">
+            <li><a class="nav-link" href="#qualidade" data-aba="qualidade" aria-controls="painel-qualidade">Qualidade da coleta</a></li>
+            <li><a class="nav-link" href="saude.html">Saúde da plataforma</a></li>
+          </ul></details></li>
+          <li class="nav-item-grupo"><details class="nav-menu"><summary>Análises</summary><ul class="nav-sub">
+            <li><a class="nav-link" href="indicadores-mapa.html">Mapa de indicadores</a></li>
+            <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
+          </ul></details></li>
+        </ul>
+      </nav>
     </div>
-    <nav id="navegacao" class="navegacao" aria-label="Navegação principal">
-      <p class="nav-grupo" id="grupo-0">Agora</p>
-      <ul class="nav-lista" aria-labelledby="grupo-0">
-        <li><a class="nav-link" href="#mapa" data-aba="mapa" aria-controls="painel-mapa">Ônibus ao vivo</a></li>
-      </ul>
-      <p class="nav-grupo" id="grupo-1">Dados abertos</p>
-      <ul class="nav-lista" aria-labelledby="grupo-1">
-        <li><a class="nav-link" href="documentacao.html">Documentação</a></li>
-        <li><a class="nav-link" href="brutos.html">Baixar dados</a></li>
-        <li><a class="nav-link" href="series.html">Histórico por linha</a></li>
-        <li><a class="nav-link" href="#acervo" data-aba="acervo" aria-controls="painel-acervo">Acervo oficial</a></li>
-      </ul>
-      <p class="nav-grupo" id="grupo-2">Coleta</p>
-      <ul class="nav-lista" aria-labelledby="grupo-2">
-        <li><a class="nav-link" href="#qualidade" data-aba="qualidade" aria-controls="painel-qualidade">Qualidade da coleta</a></li>
-        <li><a class="nav-link" href="saude.html">Saúde da plataforma</a></li>
-      </ul>
-      <p class="nav-grupo" id="grupo-3">Análises</p>
-      <ul class="nav-lista" aria-labelledby="grupo-3">
-        <li><a class="nav-link" href="indicadores-mapa.html">Mapa de indicadores</a></li>
-        <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
-      </ul>
-    </nav>
-  </aside>
+  </header>
   <div class="workspace">
   <main id="conteudo" tabindex="-1">
-    <section id="painel-mapa" aria-label="Mapa ao vivo" hidden>
+    <section id="painel-mapa" aria-label="Ônibus ao vivo" hidden>
+      <section class="faixa faixa-inicio" aria-labelledby="titulo-inicio">
+        <h1 id="titulo-inicio">Os ônibus de São Paulo, em dados abertos.</h1>
+        <nav class="atalhos" aria-label="O que você quer fazer">
+          <a class="atalho" href="brutos.html"><svg class="atalho-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><strong>Baixar dados</strong><span>Registros de cada dia</span></a>
+          <a class="atalho" href="series.html"><svg class="atalho-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><strong>Histórico por linha</strong><span>Pontualidade e espera</span></a>
+          <a class="atalho" href="#qualidade"><svg class="atalho-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg><strong>Qualidade da coleta</strong><span>Quando a coleta falhou</span></a>
+          <a class="atalho" href="documentacao.html"><svg class="atalho-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg><strong>Documentação</strong><span>Dados, coleta e API</span></a>
+        </nav>
+      </section>
       <iframe id="mapa-incorporado" title="Mapa ao vivo dos ônibus" data-src="mapa.html"></iframe>
     </section>
     <section id="painel-qualidade" aria-label="Qualidade da coleta" hidden>
 
-      <div class="page-heading"><div><h1 data-dica="Veja onde faltam registros da coleta e qual GTFS estava vigente em cada dia. Fonte: registros da coleta Olho Vivo (SPTrans).">Qualidade da coleta</h1></div></div>
+      <section class="faixa"><div class="page-heading"><div><h1 data-dica="Veja onde faltam registros da coleta e qual GTFS estava vigente em cada dia. Fonte: registros da coleta Olho Vivo (SPTrans).">Qualidade da coleta</h1></div></div>
       <form id="periodo" class="filters" aria-label="Período do relatório">
-        <label data-dica="Até 31 dias por consulta. Os dias sem nenhum registro também aparecem.">Data inicial<input id="inicio" name="inicio" type="date" required></label>
+        <label data-dica="Até 31 dias por consulta. Os dias sem nenhum registro também aparecem."><span class="rotulo">Data inicial</span><input id="inicio" name="inicio" type="date" required></label>
         <label>Data final<input id="fim" name="fim" type="date" required></label>
         <button class="button primary" id="consultar" type="submit">Ver período</button>
         
-      </form>
+      </form></section>
       <p id="carregamento" class="loading" role="status" hidden>Consultando o relatório de qualidade…</p>
       <section id="erro" class="message error" role="alert" hidden><div><h2>Não foi possível carregar o relatório</h2><p id="erro-texto"></p></div><button class="button secondary" id="tentar" type="button">Tentar novamente</button></section>
       <p id="simulacao" class="message warning" hidden><strong>Cenário de teste.</strong> Estes dados são sintéticos e não representam a operação real.</p>
@@ -79,10 +81,9 @@
     </section>
     <section id="painel-acervo" class="acervo" aria-label="Acervo oficial" hidden>
 
-    <div class="page-heading">
+    <section class="faixa"><div class="page-heading">
       <div>
-        <h1>Acervo oficial</h1>
-        <p>Consulte contratos e indicadores oficiais do transporte público de São Paulo.</p>
+        <h1 data-dica="Consulte contratos e indicadores oficiais do transporte público de São Paulo.">Acervo oficial</h1>
       </div>
     </div>
     <form id="filtros" class="filters" aria-label="Filtros do acervo">
@@ -97,7 +98,7 @@
       <label for="acervo-fim">Data final do documento<input id="acervo-fim" name="data_fim" type="date"></label>
       <button class="button primary" type="submit">Buscar documentos</button>
       <button class="button secondary" type="reset">Limpar filtros</button>
-    </form>
+    </form></section>
     <section class="panel resultados" aria-labelledby="resultados-titulo">
       <h2 id="resultados-titulo">Documentos</h2>
       <p id="estado" role="status"></p>

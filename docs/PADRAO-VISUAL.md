@@ -23,33 +23,42 @@ O sistema foi gerado com a skill ui-ux-pro-max e está registrado em
   - Avisos, erros e sucessos usam fundo claro e texto escuro da mesma cor.
 - **Controles:** pelo menos 44 px de altura (toque) e foco sempre visível. Movimento reduzido é
   respeitado.
+- **Dicas:** o sublinhado pontilhado só aparece ao passar o mouse; o cursor de ajuda já indica.
 - Cada página carrega `base.css` e, depois, só a sua folha (`series.css`, `saude.css`...). A
   folha da página não redefine fonte, cores nem componentes.
 
-## Menu
+## Barra superior
 
-O menu é igual em todas as páginas e é desenhado como uma linha de ônibus: cada página é uma
-parada, e a atual é a parada preenchida. Os grupos seguem a ordem de prioridade:
+A mesma em todas as páginas: a marca à esquerda e, à direita, "Ônibus ao vivo" e os grupos em
+menus suspensos. O grupo da página atual fica sublinhado.
 
 | Grupo | Páginas |
 |---|---|
-| Agora | Ônibus ao vivo |
+| (direto) | Ônibus ao vivo |
 | Dados abertos | Documentação, Baixar dados, Histórico por linha, Acervo oficial |
 | Coleta | Qualidade da coleta, Saúde da plataforma |
 | Análises | Mapa de indicadores, Relatório de associações |
 
-No celular, o menu fica atrás do botão **Menu** ([js/comum/menu.mjs](../js/comum/menu.mjs)).
+No celular, os grupos ficam atrás do botão **Menu** ([js/comum/menu.mjs](../js/comum/menu.mjs)).
 
-## Esqueleto de toda página
+## Esqueleto de toda página: pergunta em cima, resposta embaixo
 
-1. **Título.** A frase que explica a página é a dica do título: `<h1 data-dica="…">`.
-2. **Formulário só com o essencial**, terminando na ação principal, cujo nome é um verbo: "Ver no
-   mapa", "Ver histórico", "Ver período". Campos opcionais ficam em
-   `<details class="mais-opcoes">`, fechado. Campo obrigatório nunca vai ali dentro.
-3. **Resultado.** Mensagens de estado (carregando, vazio, erro) continuam à vista, porque são
-   retorno do que a pessoa fez. Vazio não é erro: diga o que mudar.
-4. **Números de apoio** em "Detalhes" recolhido. **Explicações** em dicas. Nada de rodapé, crédito
-   de equipe, trilha, selo ou rótulo em caixa alta.
+1. **Faixa escura** (`<section class="faixa">`) com o título e a consulta. A consulta é um bloco
+   branco, como uma barra de busca, só com os campos essenciais e a ação principal, cujo nome é
+   um verbo ("Ver histórico", "Ver no mapa"). Opcionais ficam em
+   `<details class="mais-opcoes">`, fechado; campo obrigatório nunca vai ali dentro.
+2. **Resultado** na área clara, logo abaixo. Mensagens de estado (carregando, vazio, erro)
+   ficam à vista. Vazio não é erro: diga o que mudar.
+3. A frase que explica a página é a **dica do título** (`<h1 data-dica="…">`).
+4. **Números de apoio** em "Detalhes" recolhido e **explicações** em dicas. Nada de rodapé,
+   crédito de equipe, trilha, selo ou rótulo em caixa alta.
+
+A página inicial abre com a frase "Os ônibus de São Paulo, em dados abertos.", os quatro atalhos
+das tarefas principais e o mapa ao vivo logo abaixo.
+
+**Mapas:** não há selo nem crédito sobre o mapa. O crédito que a licença do OpenStreetMap
+(ODbL) exige fica na linha de fonte, embaixo do mapa ("Mapa: colaboradores do OpenStreetMap").
+Não remova essa linha.
 
 ## Dicas ([js/comum/dicas.mjs](../js/comum/dicas.mjs))
 
@@ -61,7 +70,7 @@ No celular, o menu fica atrás do botão **Menu** ([js/comum/menu.mjs](../js/com
 
 ## Página nova
 
-1. Copie o `<aside class="sidebar">` de uma página existente, marque a atual com
+1. Copie o `<header class="topo">` de uma página existente, marque a atual com
    `aria-current="page"` e inclua a página nova no menu das outras.
 2. Carregue a fonte, `css/base.css`, a folha da página, `js/comum/menu.mjs` e
    `js/comum/dicas.mjs`.

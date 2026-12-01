@@ -149,3 +149,7 @@ details.ranking-panel > summary::-webkit-details-marker { display: none; }
 details.ranking-panel > summary::after { content: "Abrir"; flex: none; padding: 8px 14px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--text); }
 details.ranking-panel[open] > summary::after { content: "Fechar"; }
 details.ranking-panel[open] > summary { margin-bottom: 18px; }
+@media (max-width: 860px) {
+  .series-filtros > *, .series-filtros label { width: 100%; justify-self: stretch; }
+  .series-filtros input, .series-filtros select { width: 100%; }
+}
