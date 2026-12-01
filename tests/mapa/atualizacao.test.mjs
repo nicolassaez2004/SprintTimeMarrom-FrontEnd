@@ -66,6 +66,10 @@ test('informa o horário da última coleta e marca coleta parada', () => {
   assert.deepEqual(descreverUltimaColeta('2026-11-24T11:55:00Z', agora),
     { texto: 'Última coleta às 08:55:00 (há 5 min) · coleta atrasada', desatualizada: true });
   assert.deepEqual(descreverUltimaColeta(null, agora), { texto: 'Sem coleta registrada', desatualizada: true });
+  // Coletas antigas: horas, depois dias com a data (nunca "há 5343 min").
+  assert.equal(descreverUltimaColeta('2026-11-24T09:00:00Z', agora).texto, 'Última coleta às 06:00:00 (há 3 h) · coleta atrasada');
+  assert.equal(descreverUltimaColeta('2026-11-23T11:00:00Z', agora).texto, 'Última coleta em 23/11 às 08:00 (há 1 dia) · coleta atrasada');
+  assert.equal(descreverUltimaColeta('2026-11-20T01:42:44Z', agora).texto, 'Última coleta em 19/11 às 22:42 (há 4 dias) · coleta atrasada');
 });
 
 
