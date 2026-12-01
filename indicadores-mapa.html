@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#765440">
+  <meta name="theme-color" content="#0f172a">
   <meta name="description" content="Mapa público de indicadores do transporte por parada, trecho, distrito e subprefeitura.">
   <title>Mapa de indicadores · Observa SP</title>
   <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/qualidade.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/mapa-indicadores.css">
   <script type="module" src="js/mapa-indicadores/app.mjs"></script>
-  <link rel="stylesheet" href="css/padrao.css">
   <script type="module" src="js/comum/menu.mjs"></script>
+  <script type="module" src="js/comum/dicas.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para os indicadores</a>
@@ -47,25 +50,24 @@
         <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
       </ul>
     </nav>
-    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
   </aside>
   <div class="workspace">
     <main id="conteudo" tabindex="-1">
-      <div class="page-heading"><div><h1>Mapa de indicadores</h1><p>Veja no mapa o valor de um indicador em cada parada, trecho ou região da cidade, num período.</p></div></div>
+      <div class="page-heading"><div><h1 data-dica="Veja no mapa o valor de um indicador em cada parada, trecho ou região da cidade, num período.">Mapa de indicadores</h1></div></div>
       <form id="filtros-mapa" class="mapa-filtros" aria-label="Filtros do mapa de indicadores">
         <label for="tipo">Indicador<select id="tipo" name="tipo"><option value="FREQUENCIA_OBSERVADA">Frequência observada</option><option value="FREQUENCIA_PROGRAMADA">Frequência programada</option><option value="PONTUALIDADE_VIAGENS">Pontualidade das saídas</option><option value="CUMPRIMENTO_VIAGENS">Cumprimento das viagens</option><option value="REGULARIDADE_INTERVALOS">Regularidade dos intervalos</option><option value="ESPERA_ESTIMADA">Espera estimada</option><option value="EXCESSO_ESPERA">Excesso de espera</option></select></label>
-        <label for="escopo">Mostrar por<select id="escopo" name="escopo"><option value="parada">Parada</option><option value="trecho">Trecho</option><option value="distrito">Distrito</option><option value="subprefeitura">Subprefeitura</option></select></label>
+        <label for="escopo" data-dica="Distritos e subprefeituras somam os valores das paradas ou dos trechos que ficam dentro deles. Um trecho que cruza um limite aparece inteiro.">Mostrar por<select id="escopo" name="escopo"><option value="parada">Parada</option><option value="trecho">Trecho</option><option value="distrito">Distrito</option><option value="subprefeitura">Subprefeitura</option></select></label>
         <label for="sentido">Sentido<select id="sentido" name="sentido"><option value="0">Ida</option><option value="1">Volta</option></select></label>
         <label for="inicio">De<input id="inicio" name="inicio" type="datetime-local" required></label>
         <label for="fim">Até<input id="fim" name="fim" type="datetime-local" required></label>
         <div class="acoes-mapa"><button class="button primary" type="submit">Ver no mapa</button><button class="button secondary" type="reset">Limpar</button></div>
         <details class="mais-opcoes">
-          <summary>Mais opções <small>linha, local e rede</small></summary>
+          <summary data-dica="Filtrar por uma linha ou um local, ou escolher outra versão da rede.">Mais opções</summary>
           <div class="mais-opcoes-campos">
             <label for="linha">Só uma linha<input id="linha" name="linha" maxlength="64" placeholder="Ex.: 3762-10"></label>
             <label for="codigo">Só um local<input id="codigo" name="codigo" maxlength="64" placeholder="Código da parada, trecho ou região"></label>
             <label id="base-agregacao" for="base" hidden>Somar a região a partir de<select id="base" name="base"><option value="parada">Paradas</option><option value="trecho">Trechos</option></select></label>
-            <label for="versao_gtfs_id">Rede (versão do GTFS)<select id="versao_gtfs_id" name="versao_gtfs_id"><option value="">Escolhida automaticamente</option></select></label>
+            <label for="versao_gtfs_id" data-dica="A rede fixa a localização das paradas e trechos. Sem escolha, vale a mais recente com indicadores no período.">Rede (versão do GTFS)<select id="versao_gtfs_id" name="versao_gtfs_id"><option value="">Escolhida automaticamente</option></select></label>
           </div>
           <p id="estado-redes" class="ajuda" role="status">A rede mais recente com indicadores no período é escolhida automaticamente. Ela fixa a localização das paradas e trechos.</p>
           <div class="acoes-redes"><button id="buscar-redes" class="button secondary" type="button">Atualizar redes do período</button><button id="mais-redes" class="button secondary" type="button" hidden>Ver redes mais antigas</button></div>
@@ -81,8 +83,7 @@
         <p id="qualidade-mapa" class="message info" role="status" hidden></p>
         <details class="referencias-mapa"><summary>Referência dos dados</summary><p>Rede: <span id="referencia-rede"></span></p><p>Limites territoriais: <span id="referencia-territorio"></span></p></details>
         <div id="conteudo-mapa">
-          <label class="recorte-label" for="recorte-mapa">Janela e versão dos resultados desta página<select id="recorte-mapa"></select></label>
-          <p class="ajuda-campo">Resultados de janelas ou conjuntos diferentes são exibidos separadamente. O período solicitado pode conter mais de uma janela.</p>
+          <label class="recorte-label" for="recorte-mapa" data-dica="O período pode ter mais de uma janela de 15 minutos ou mais de uma versão de cálculo. Cada uma é mostrada separadamente.">Janela exibida<select id="recorte-mapa"></select></label>
           <p id="aviso-unidade" class="message warning" role="status" hidden>Esta unidade ainda não tem regra de agregação territorial na API. Consulte paradas ou trechos; a ausência não é zero.</p>
           <p id="aviso-territorio" class="message warning" role="status" hidden>Não há versão de limites disponível. Os vínculos territoriais ainda não podem ser apresentados.</p>
           <div class="mapa-grade">
@@ -91,14 +92,12 @@
               <div id="mapa-indicadores" aria-label="Mapa interativo de indicadores"></div>
               <div id="erro-base-mapa" class="message error" role="alert" hidden><p>A base do mapa está indisponível. Os valores e as faixas continuam na lista abaixo.</p><button id="tentar-base-mapa" class="button secondary" type="button">Carregar mapa</button></div>
             </section>
-            <aside class="panel painel-legenda" aria-labelledby="titulo-legenda"><h2 id="titulo-legenda">Legenda</h2><ul id="legenda-faixas"></ul><p>As faixas descrevem valores baixos e altos; não representam aprovação ou qualidade do serviço.</p><details class="mais-opcoes ajuste-faixas"><summary>Ajustar faixas de cor</summary><form id="cores-mapa"><fieldset><legend class="sr-only">Limites das faixas</legend><label for="corte-0">Primeiro limite<input id="corte-0" type="number" step="any" required></label><label for="corte-1">Segundo limite<input id="corte-1" type="number" step="any" required></label><label for="corte-2">Terceiro limite<input id="corte-2" type="number" step="any" required></label><button class="button secondary" type="submit">Aplicar faixas</button></fieldset><p id="erro-cores" role="status"></p></form></details></aside>
+            <aside class="panel painel-legenda" aria-labelledby="titulo-legenda"><h2 id="titulo-legenda" data-dica="As cores separam valores baixos e altos, na unidade da consulta; não dizem se o serviço é bom ou ruim. Zero é um valor; cinza tracejado é ausência de resultado.">Legenda</h2><ul id="legenda-faixas"></ul><details class="mais-opcoes ajuste-faixas"><summary>Ajustar faixas de cor</summary><form id="cores-mapa"><fieldset><legend class="sr-only">Limites das faixas</legend><label for="corte-0">Primeiro limite<input id="corte-0" type="number" step="any" required></label><label for="corte-1">Segundo limite<input id="corte-1" type="number" step="any" required></label><label for="corte-2">Terceiro limite<input id="corte-2" type="number" step="any" required></label><button class="button secondary" type="submit">Aplicar faixas</button></fieldset><p id="erro-cores" role="status"></p></form></details></aside>
           </div>
           <section class="panel locais-panel" aria-labelledby="titulo-locais"><div class="section-top"><div><h2 id="titulo-locais">Localizar e conferir os valores</h2><p id="contagem-locais"></p></div><label for="busca-local">Localizar na lista<input id="busca-local" type="search" placeholder="Nome ou código"></label></div><div class="locais-scroll"><table class="tabela-locais"><caption class="sr-only">Locais, valores da API e faixa de cor correspondente</caption><thead><tr><th scope="col">Local</th><th scope="col">Valor e faixa</th><th scope="col">No mapa</th></tr></thead><tbody id="lista-locais"></tbody></table></div><p id="lista-vazia" hidden>Nenhum local desta página corresponde à busca.</p><p id="localizacao-status" role="status"></p></section>
           <nav id="paginacao-mapa" class="paginacao-mapa" aria-label="Páginas do mapa" hidden><button id="anterior-mapa" class="button secondary" type="button">Anterior</button><span id="pagina-mapa"></span><button id="proximo-mapa" class="button secondary" type="button">Próxima</button></nav>
         </div>
       </div>
-      <details class="como-ler metodo-mapa"><summary>Como ler este mapa</summary><div><p>As cores usam as faixas indicadas na legenda, na unidade devolvida pela consulta. Zero é um valor; o cinza com contorno tracejado indica ausência de resultado.</p><p>Distritos e subprefeituras usam a base escolhida e as contagens agregadas pela API. Trechos conservam a geometria completa mesmo quando cruzam limites. Somente os locais retornados na página e na janela selecionada são desenhados.</p></div></details>
-      <footer><span>Observa SP · Time Marrom</span><span>Painel público de indicadores</span></footer>
     </main>
   </div>
   <noscript><p class="message">Ative o JavaScript para consultar o mapa e a lista de indicadores.</p></noscript>

@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Saúde e disponibilidade mensal da API, do painel e da coleta do Observa SP.">
-  <meta name="theme-color" content="#765440">
+  <meta name="theme-color" content="#0f172a">
   <title>Saúde da plataforma · Observa SP</title>
   <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/qualidade.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/saude.css">
   <script type="module" src="js/saude/app.mjs"></script>
-  <link rel="stylesheet" href="css/padrao.css">
   <script type="module" src="js/comum/menu.mjs"></script>
+  <script type="module" src="js/comum/dicas.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para a saúde da plataforma</a>
@@ -46,15 +49,14 @@
         <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
       </ul>
     </nav>
-    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
   </aside>
   <div class="workspace">
     <main id="conteudo" tabindex="-1">
-      <div class="page-heading"><div><h1>Saúde da plataforma</h1><p>API, painel e coleta da origem são medidos separadamente. Minutos sem medição aparecem como desconhecidos, nunca como funcionamento.</p></div></div>
+      <div class="page-heading"><div><h1 data-dica="API, painel e coleta da origem são medidos separadamente. Minutos sem medição aparecem como desconhecidos, nunca como funcionamento.">Saúde da plataforma</h1></div></div>
       <form id="filtro" class="filters" aria-label="Escolher mês">
-        <label for="mes">Mês (horário de São Paulo)<input id="mes" name="mes" type="month" required></label>
+        <label for="mes" data-dica="Mês no horário de São Paulo. A meta é 99% de disponibilidade em cada mês encerrado.">Mês<input id="mes" name="mes" type="month" required></label>
         <button class="button primary" id="consultar" type="submit">Consultar</button>
-        <p>Meta: 99% de disponibilidade em cada mês encerrado</p>
+        
       </form>
       <div id="carregamento" class="loading" role="status" hidden>Consultando a saúde da plataforma…</div>
       <section id="erro" class="message error" role="alert" hidden><div><h2>Não foi possível consultar a saúde</h2><p id="erro-texto"></p></div><button class="button secondary" id="tentar" type="button">Tentar novamente</button></section>
@@ -62,12 +64,11 @@
         <p id="periodo" class="context"></p>
         <section id="resumo" class="message" role="status" aria-live="polite"></section>
         <section class="service-grid" id="servicos" aria-label="Situação de cada serviço"></section>
-        <div class="section-top incidents-heading"><div><h2>Incidentes por serviço</h2><p class="muted">Intervalos em que a sondagem encontrou falha ou a coleta ficou sem dados.</p></div></div>
+        <div class="section-top incidents-heading"><div><h2 data-dica="Intervalos em que a sondagem encontrou falha ou a coleta ficou sem dados.">Incidentes por serviço</h2></div></div>
         <div class="incident-grid" id="incidentes"></div>
         <details class="como-ler method"><summary id="titulo-limites">Como ler estes números</summary><ul id="limites" class="limits"></ul></details>
         <p id="consultado" class="source-note"></p>
       </div>
-      <footer><span>Observa SP · Time Marrom</span><span>Dados públicos para análise</span></footer>
     </main>
   </div>
   <noscript><p class="message">Ative o JavaScript para consultar a saúde da plataforma.</p></noscript>

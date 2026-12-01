@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Downloads diários dos dados brutos de transporte e dicionário dos campos.">
-  <meta name="theme-color" content="#765440">
+  <meta name="theme-color" content="#0f172a">
   <title>Baixar dados · Observa SP</title>
   <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/qualidade.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/brutos.css">
   <script type="module" src="js/brutos/app.mjs"></script>
-  <link rel="stylesheet" href="css/padrao.css">
   <script type="module" src="js/comum/menu.mjs"></script>
+  <script type="module" src="js/comum/dicas.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para os downloads</a>
@@ -46,16 +49,15 @@
         <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
       </ul>
     </nav>
-    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
   </aside>
   <div class="workspace">
     <main id="conteudo" tabindex="-1">
-      <div class="page-heading"><div><h1>Baixar dados brutos</h1><p>Registros de coleta, organizados por dia. Baixe os dados e conheça o significado de cada campo.</p></div><a class="button secondary dictionary-shortcut" href="#dicionario">Ver dicionário <span aria-hidden="true">↗</span></a></div>
-      <section class="download-intro" aria-label="Sobre os arquivos"><span class="format-icon" aria-hidden="true">↓</span><div><strong>Um arquivo, um dia de coleta.</strong><p>Disponível em Parquet, um formato para análise de dados. As datas consideram o horário de São Paulo.</p></div><span class="format-pill">PARQUET</span></section>
+      <div class="page-heading"><div><h1 data-dica="Registros de coleta, organizados por dia. Baixe os dados e conheça o significado de cada campo.">Baixar dados brutos</h1></div><a class="button secondary dictionary-shortcut" href="#dicionario">Ver dicionário <span aria-hidden="true">↗</span></a></div>
+      
       <div id="carregando-catalogo" class="loading" role="status">Carregando os dias disponíveis…</div>
       <section id="erro-catalogo" class="message error" role="alert" hidden><div><h2>Não foi possível carregar os downloads</h2><p id="erro-catalogo-texto"></p></div><button class="button secondary" id="tentar-catalogo" type="button">Tentar novamente</button></section>
       <div id="catalogo" hidden>
-        <div class="section-top catalog-heading"><div><h2>Escolha o dia</h2><p id="resumo-catalogo" class="muted"></p></div><button class="button secondary" id="atualizar-catalogo" type="button">Atualizar lista <span aria-hidden="true">↻</span></button></div>
+        <div class="section-top catalog-heading"><div><h2 data-dica="Um arquivo por dia de coleta, em Parquet. As datas seguem o horário de São Paulo.">Escolha o dia</h2><p id="resumo-catalogo" class="muted"></p></div><button class="button secondary" id="atualizar-catalogo" type="button">Atualizar lista <span aria-hidden="true">↻</span></button></div>
         <div class="download-grid">
           <section class="panel dates-panel" aria-labelledby="titulo-dias"><h3 id="titulo-dias">Dias publicados</h3><p class="muted small-copy">Mais recentes primeiro</p><div id="dias-disponiveis" class="available-days"></div><p id="catalogo-vazio" class="empty-days" hidden>Nenhum dia publicado ainda.</p></section>
           <section class="panel file-panel" aria-labelledby="titulo-arquivo">
@@ -69,7 +71,7 @@
         <p id="origem-catalogo" class="source-note"></p>
       </div>
       <section class="extraction-section" id="extracao" aria-labelledby="titulo-extracao">
-        <div class="section-top"><div><h2 id="titulo-extracao">Extração por linha e período</h2><p class="muted">Peça os registros brutos de uma linha num período já encerrado. O servidor prepara o arquivo; acompanhe aqui, mesmo depois de atualizar a página.</p></div></div>
+        <div class="section-top"><div><h2 id="titulo-extracao" data-dica="Peça os registros de uma linha num período já encerrado. O servidor prepara o arquivo; acompanhe aqui, mesmo depois de atualizar a página.">Extração por linha e período</h2></div></div>
         <div class="download-grid">
           <div class="panel extraction-forms">
             <form id="form-extracao" class="extraction-form">
@@ -100,12 +102,11 @@
         </div>
       </section>
       <section class="dictionary-section" id="dicionario" aria-labelledby="titulo-dicionario" tabindex="-1">
-        <div class="section-top"><div><h2 id="titulo-dicionario">Dicionário dos dados</h2><p class="muted">Entenda os campos que acompanham o arquivo.</p></div><a id="dicionario-original" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Abrir original <span aria-hidden="true">↗</span><span class="sr-only"> em uma nova aba</span></a></div>
+        <div class="section-top"><div><h2 id="titulo-dicionario" data-dica="O significado, o tipo e a unidade de cada campo do arquivo.">Dicionário dos dados</h2></div><a id="dicionario-original" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Abrir original <span aria-hidden="true">↗</span><span class="sr-only"> em uma nova aba</span></a></div>
         <p id="carregando-dicionario" class="muted" role="status">O dicionário será consultado com o catálogo.</p>
         <section id="erro-dicionario" class="message error" role="alert" hidden><div><h3>Não foi possível abrir o dicionário</h3><p id="erro-dicionario-texto"></p></div><button class="button secondary" id="tentar-dicionario" type="button">Tentar novamente</button></section>
         <div id="conteudo-dicionario" hidden><p id="recorte-dicionario" class="dictionary-context"></p><div class="dictionary-scroll" tabindex="0" role="region" aria-label="Tabela de campos do dicionário"><table><caption class="sr-only">Campos do arquivo de dados brutos</caption><thead><tr><th scope="col">Campo e tipo</th><th scope="col">Descrição</th><th scope="col">Unidade</th><th scope="col">Aceita vazio?</th></tr></thead><tbody id="campos-dicionario"></tbody></table></div><p id="publicacao-dicionario" class="source-note"></p></div>
       </section>
-      <footer><span>Observa SP · Time Marrom</span><span>Dados públicos para análise</span></footer>
     </main>
   </div>
   <noscript><p class="message">Ative o JavaScript para consultar os dias e links de download disponíveis.</p></noscript>

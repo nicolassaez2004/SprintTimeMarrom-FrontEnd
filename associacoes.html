@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Relatório mensal de associação entre clima, tráfego e o desempenho dos ônibus de São Paulo.">
-  <meta name="theme-color" content="#765440">
+  <meta name="theme-color" content="#0f172a">
   <title>Relatório de associações · Observa SP</title>
   <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/qualidade.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/associacoes.css">
   <script type="module" src="js/relatorios/app.mjs"></script>
-  <link rel="stylesheet" href="css/padrao.css">
   <script type="module" src="js/comum/menu.mjs"></script>
+  <script type="module" src="js/comum/dicas.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o relatório</a>
@@ -46,11 +49,10 @@
         <li><a class="nav-link" href="associacoes.html" aria-current="page">Relatório de associações</a></li>
       </ul>
     </nav>
-    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
   </aside>
   <div class="workspace">
     <main id="conteudo" tabindex="-1">
-      <div class="page-heading"><div><h1>Clima, tráfego e atraso dos ônibus</h1><p>Associação entre chuva, velocidade do tráfego e o aumento de atraso nos trechos. Mostra quanto essas medidas andaram juntas, não o que causou o atraso.</p></div></div>
+      <div class="page-heading"><div><h1 data-dica="Associação entre chuva, velocidade do tráfego e o aumento de atraso nos trechos. Mostra quanto essas medidas andaram juntas, não o que causou o atraso.">Clima, tráfego e atraso dos ônibus</h1></div></div>
       <form id="filtro" class="filters" aria-label="Escolher mês do relatório">
         <label for="mes">Mês de referência<input id="mes" name="mes" type="month" required></label>
         <button class="button primary" id="consultar" type="submit">Consultar</button>
@@ -63,13 +65,12 @@
         <section class="message info causality" aria-label="Como interpretar"><div><h2>Associação observada, não causa</h2><p id="interpretacao"></p><p id="desfecho"></p></div></section>
         <div id="modelos"></div>
         <div class="details-grid report-details">
-          <section class="panel" aria-labelledby="titulo-fontes"><div class="section-top"><div><h2 id="titulo-fontes">Fontes usadas</h2><p class="muted">Cada mês da base com sua versão e identificação.</p></div><span id="total-fontes" class="small-tag"></span></div>
+          <section class="panel" aria-labelledby="titulo-fontes"><div class="section-top"><div><h2 id="titulo-fontes" data-dica="Cada mês da base, com a versão e a identificação dos dados usados.">Fontes usadas</h2></div><span id="total-fontes" class="small-tag"></span></div>
             <div class="table-wrap"><table><thead><tr><th scope="col">Mês</th><th scope="col">Versão da base</th><th scope="col">Clima</th><th scope="col">Tráfego</th><th scope="col">Hash</th></tr></thead><tbody id="fontes"></tbody></table></div></section>
           <section class="panel" aria-labelledby="titulo-versoes"><h2 id="titulo-versoes">Método e versões</h2><dl id="versoes" class="versions"></dl></section>
         </div>
         <details class="como-ler method"><summary id="titulo-pendencias">Verificações que este tipo de análise exige</summary><ul id="verificacoes" class="limits"></ul></details>
       </div>
-      <footer><span>Observa SP · Time Marrom</span><span>Dados públicos para análise</span></footer>
     </main>
   </div>
   <noscript><p class="message">Ative o JavaScript para consultar o relatório.</p></noscript>

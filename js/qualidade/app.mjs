@@ -56,8 +56,11 @@ async function carregar() {
     }
   }
 }
-function metrica(titulo, valor, nota, classe = '', status = false) {
-  return `<article class="metric ${classe}"><span class="metric-label">${h(titulo)}</span><p class="metric-value ${status ? 'status-text' : ''}">${h(valor)}</p><p class="metric-foot">${h(nota)}</p></article>`;
+// Só o essencial à vista (título, valor e, quando houver, o dado de referência); a explicação
+// do cartão aparece como dica ao passar o mouse (js/comum/dicas.mjs).
+function metrica(titulo, valor, nota, classe = '', status = false, dica = '') {
+  const pe = nota ? `<p class="metric-foot">${h(nota)}</p>` : '';
+  return `<article class="metric ${classe}"${dica ? ` data-dica="${h(dica)}"` : ''}><span class="metric-label">${h(titulo)}</span><p class="metric-value ${status ? 'status-text' : ''}">${h(valor)}</p>${pe}</article>`;
 }
 function renderizarDia() {
   const dia = relatorio.dias[indice];
@@ -66,6 +69,7 @@ function renderizarDia() {
   el('anterior').disabled = indice === 0;
   el('proximo').disabled = indice === relatorio.dias.length - 1;
   el('contexto').textContent = `Relatório gerado em ${horario(relatorio.gerado_em, true)} · Intervalo de coleta: ${numero(relatorio.intervalo_coleta_segundos)} s · Horários de São Paulo`;
+  el('titulo-dia').dataset.dica = `Relatório gerado em ${horario(relatorio.gerado_em, true)}. Coleta a cada ${numero(relatorio.intervalo_coleta_segundos)} s. Horários de São Paulo.`;
   const semObservacao = ['FORA_DO_MONITORAMENTO', 'PENDENTE'].includes(dia.situacao);
   const alerta = dia.situacao === 'SEM_DADOS' ? 'Não há ciclos com dados neste dia. Isso não significa que não havia ônibus em circulação.'
     : dia.situacao === 'FORA_DO_MONITORAMENTO' ? 'Não há ciclos de monitoramento registrados neste dia. A disponibilidade é desconhecida; confira também os eventos identificados abaixo.'
@@ -74,10 +78,14 @@ function renderizarDia() {
   el('aviso').hidden = !alerta;
   el('aviso').textContent = alerta;
   el('aviso').className = `message ${dia.situacao === 'SEM_DADOS' ? 'error' : 'warning'}`;
-  el('metricas').innerHTML = metrica('Situação da coleta', SITUACOES[dia.situacao].texto, semObservacao ? 'Disponibilidade não determinada' : 'Resultado dos ciclos observados', dia.incompleto ? 'warn' : '', true)
-    + metrica('Ciclos com dados', semObservacao ? '—' : numero(dia.ciclos_com_dados), semObservacao ? 'Não confundir com zero ônibus' : `de ${numero(dia.ciclos_esperados)} ciclos esperados`)
-    + metrica('Falhas na coleta', percentual(dia.percentual_falhas), dia.percentual_falhas === null ? 'Percentual desconhecido' : 'Inclui ciclos sem registro', dia.incompleto ? 'bad' : '')
-    + metrica('Lacunas identificadas', numero(dia.lacunas.length), 'Registradas e silêncios identificados', dia.lacunas.length ? 'warn' : '');
+  el('metricas').innerHTML = metrica('Situação da coleta', SITUACOES[dia.situacao].texto, '', dia.incompleto ? 'warn' : '', true,
+    semObservacao ? 'Disponibilidade não determinada: não houve ciclo de coleta observado neste dia.' : 'Resultado dos ciclos de coleta observados neste dia.')
+    + metrica('Ciclos com dados', semObservacao ? '—' : numero(dia.ciclos_com_dados), semObservacao ? '' : `de ${numero(dia.ciclos_esperados)} esperados`, '', false,
+      semObservacao ? 'Sem ciclos observados. Isso não significa zero ônibus em circulação.' : `Ciclos de coleta que trouxeram posições. A coleta roda a cada ${numero(relatorio.intervalo_coleta_segundos)} s.`)
+    + metrica('Falhas na coleta', percentual(dia.percentual_falhas), '', dia.incompleto ? 'bad' : '', false,
+      dia.percentual_falhas === null ? 'Percentual desconhecido: não houve ciclo observado.' : 'Parte dos ciclos esperados que falhou, incluindo os que terminaram sem registro.')
+    + metrica('Lacunas identificadas', numero(dia.lacunas.length), '', dia.lacunas.length ? 'warn' : '', false,
+      'Falhas registradas pelo coletor e silêncios identificados (períodos sem nenhum ciclo).');
   el('janelas').innerHTML = dia.janelas.map((janela, i) => {
     const situacao = SITUACOES[janela.situacao];
     return `<button type="button" class="window-cell ${situacao.classe}" data-janela="${i}" tabindex="${i === 0 ? '0' : '-1'}" aria-label="${h(horario(janela.inicio))} a ${h(fimNoDia(janela.fim, dia))}: ${h(situacao.texto)}" title="${h(horario(janela.inicio))} · ${h(situacao.texto)}"></button>`;

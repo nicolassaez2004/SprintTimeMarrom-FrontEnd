@@ -3,23 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#765440" />
+    <meta name="theme-color" content="#0f172a" />
     <meta name="description" content="Mapa público das posições mais recentes dos ônibus de São Paulo." />
-    <title>Ônibus ao vivo · Time Marrom</title>
+    <title>Ônibus ao vivo · Observa SP</title>
     <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://unpkg.com" crossorigin />
     <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/mapa.css" />
     <script type="module" src="./js/mapa/app.mjs"></script>
-  </head>
+    <script type="module" src="js/comum/dicas.mjs"></script>
+</head>
   <body>
     <main class="page-shell">
       <section class="intro" id="inicio">
         <div>
           
-          <h1>Ônibus ao vivo</h1>
-          <p class="intro-copy">Acompanhe as posições mais recentes da frota. Clique em um grupo para aproximar o mapa.</p>
+          <h1 data-dica="Posições mais recentes da frota. Clique num grupo de ônibus para aproximar o mapa.">Ônibus ao vivo</h1>
         </div>
       </section>
 
@@ -53,9 +57,8 @@
           </select>
         </label>
         <label class="moment-filter" id="moment-filter" for="map-moment" hidden>
-          <span class="select-label">Momento (horário de São Paulo)</span>
-          <input id="map-moment" type="datetime-local" step="900" aria-describedby="moment-help" />
-          <small id="moment-help">Vazio = agora</small>
+          <span class="select-label" data-dica="Horário de São Paulo. Deixe vazio para ver agora.">Momento</span>
+          <input id="map-moment" type="datetime-local" step="900" />
         </label>
         <div class="vehicle-count" aria-live="polite">
           <span class="count-icon" aria-hidden="true">●</span>

@@ -1,18 +1,11 @@
-/* Página inicial: a navegação lateral alterna as seções sem recarregar. */
-.crumb { display: none; }
-body:has(#painel-mapa:not([hidden])) .crumb-mapa,
-body:has(#painel-qualidade:not([hidden])) .crumb-qualidade,
-body:has(#painel-acervo:not([hidden])) .crumb-acervo { display: inline; }
+/* Página inicial: o menu alterna as seções (Ônibus ao vivo, Qualidade, Acervo) sem recarregar. */
 #erro-site { margin-top: 16px; }
 
-/* O mapa ocupa toda a área de trabalho, abaixo da barra superior. */
-#painel-mapa { margin: -34px -42px 0; }
-#mapa-incorporado {
-  display: block;
-  width: 100%;
-  height: max(730px, calc(100dvh - 67px));
-  border: 0;
+/* O mapa ao vivo ocupa toda a área de trabalho. */
+#painel-mapa { margin: -40px -48px -56px; }
+#mapa-incorporado { display: block; width: 100%; height: max(720px, 100dvh); border: 0; }
+@media (max-width: 1150px) { #painel-mapa { margin: -32px -28px -48px; } }
+@media (max-width: 800px) {
+  #painel-mapa { margin: -24px -16px -40px; }
+  #mapa-incorporado { height: max(640px, calc(100dvh - 65px)); }
 }
-@media (max-width: 1150px) { #painel-mapa { margin: -34px -26px 0; } }
-@media (max-width: 800px) { #painel-mapa { margin: -25px -22px 0; } }
-@media (max-width: 420px) { #painel-mapa { margin: -22px -15px 0; } }

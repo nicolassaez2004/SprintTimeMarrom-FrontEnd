@@ -4,14 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Como os dados do Observa SP são coletados, o que cada arquivo contém e como usar a API pública.">
-  <meta name="theme-color" content="#6f4d39">
+  <meta name="theme-color" content="#0f172a">
   <title>Documentação · Observa SP</title>
   <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/qualidade.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/documentacao.css">
   <script type="module" src="js/documentacao/app.mjs"></script>
-  <link rel="stylesheet" href="css/padrao.css">
   <script type="module" src="js/comum/menu.mjs"></script>
+  <script type="module" src="js/comum/dicas.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para a documentação</a>
@@ -46,7 +49,6 @@
         <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
       </ul>
     </nav>
-    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
   </aside>
   <div class="workspace">
     <main id="conteudo" tabindex="-1">
@@ -92,8 +94,6 @@
           <div class="doc-tabela"><table><caption class="sr-only">Campos do arquivo de registros brutos</caption><thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Descrição</th></tr></thead><tbody id="dicionario-campos"></tbody></table></div>
         </div>
       </section>
-
-      <footer><span>Observa SP · Time Marrom</span><span>Dados públicos para análise</span></footer>
     </main>
   </div>
 </body>
