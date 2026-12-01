@@ -10,6 +10,8 @@ import { instalarExportacao, instalarExportacaoPainel } from './exportacao.mjs';
 import { avisosQualidade, estadoQualidade, textoIndeterminado } from './avisos.mjs';
 import { fixarPainel } from './painel-exportacao.mjs';
 import { instalarRanking } from './ranking.mjs';
+import { avisarNoCampo, ligarPeriodo, periodoInvertido } from '../comum/campos.mjs';
+import { carregarCatalogo, linhaConhecida, mensagemLinhaDesconhecida } from '../comum/linhas.mjs';
 
 instalarGraficos();
 instalarExportacao();
@@ -156,8 +158,26 @@ function restaurar() {
   pagina = Number.isSafeInteger(numero) && numero > 0 ? numero : 1;
 }
 
-form.addEventListener('submit', e => { e.preventDefault(); void consultar({ resetarPagina: true }); });
-form.addEventListener('change', () => { void consultar({ resetarPagina: true }); });
+// Consulta só ao clicar em "Ver histórico": dá para ajustar vários campos antes, sem gastar o
+// limite de consultas a cada mudança. Linha fora do catálogo é avisada no campo, com sugestões;
+// o catálogo local pode não ter linhas novas, então enviar de novo consulta mesmo assim.
+let catalogo = null, linhaAvisada = '';
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const campoLinha = form.elements.linha;
+  const linha = campoLinha.value.trim();
+  if (linha && catalogo && !linhaConhecida(catalogo, linha) && linhaAvisada !== linha) {
+    linhaAvisada = linha;
+    avisarNoCampo(campoLinha, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver histórico.`);
+    return;
+  }
+  if (periodoInvertido(form.elements.inicio, form.elements.fim)) {
+    avisarNoCampo(form.elements.fim, 'A data final deve ser igual ou posterior à inicial.');
+    return;
+  }
+  void consultar({ resetarPagina: true });
+});
+ligarPeriodo(form.elements.inicio, form.elements.fim);
 form.addEventListener('reset', e => {
   e.preventDefault();
   for (const campo of CAMPOS) form.elements[campo].value = campo === 'sentido' ? '0' : campo === 'tipo' ? 'PONTUALIDADE_VIAGENS' : '';
@@ -170,8 +190,7 @@ window.addEventListener('popstate', () => { restaurar(); void consultar(); });
 restaurar();
 void consultar();
 // O catálogo local é apenas uma ajuda de preenchimento, não uma lista de histórico disponível.
-fetch('data/linhas-sptrans.json').then(r => r.ok ? r.json() : null).then(catalogo => {
-  if (catalogo?.linhas && typeof catalogo.linhas === 'object') {
-    el('linhas').innerHTML = Object.keys(catalogo.linhas).map(l => `<option value="${h(l)}"></option>`).join('');
-  }
-}).catch(() => {});
+carregarCatalogo().then(c => {
+  catalogo = c;
+  if (c) el('linhas').innerHTML = Object.keys(c.linhas).map(l => `<option value="${h(l)}"></option>`).join('');
+});

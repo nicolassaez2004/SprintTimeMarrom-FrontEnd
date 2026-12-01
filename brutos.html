@@ -54,7 +54,7 @@
         <div class="download-grid">
           <section class="panel dates-panel" aria-labelledby="titulo-dias"><h3 id="titulo-dias">Dias publicados</h3><p class="muted small-copy">Mais recentes primeiro</p><div id="dias-disponiveis" class="available-days"></div><p id="catalogo-vazio" class="empty-days" hidden>Nenhum dia publicado ainda.</p></section>
           <section class="panel file-panel" aria-labelledby="titulo-arquivo">
-            <form id="selecionar-dia" class="date-picker"><label for="dia">Ou consulte uma data<input id="dia" name="data" type="date" required></label><button class="button secondary" type="submit">Consultar dia</button></form>
+            <form id="selecionar-dia" class="date-picker"><label for="dia">Ou consulte uma data<input id="dia" name="data" type="date" required></label><button class="button secondary" type="submit">Ver dia</button></form>
             <div id="selecao" hidden><div class="file-heading"><span class="document-icon" aria-hidden="true"><svg viewBox="0 0 40 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2h15l10 10v33H5V2h4Z"/><path d="M24 2v11h10M12 23h15M12 29h15M12 35h10"/></svg></span><span id="situacao-arquivo" class="status-tag">Disponível</span></div><h2 id="titulo-arquivo"></h2><p id="data-arquivo" class="muted"></p></div>
             <div id="arquivo-disponivel" hidden><dl class="file-metadata"><div><dt>Registros</dt><dd id="registros"></dd></div><div><dt>Tamanho</dt><dd id="tamanho"></dd></div><div><dt>Formato</dt><dd>Parquet</dd></div></dl><a id="baixar-arquivo" class="button primary download-button" href="#">Baixar Parquet <span aria-hidden="true">↓</span></a><p id="gerado-em" class="muted small-copy"></p></div>
             <div id="arquivo-indisponivel" class="unavailable-note" role="status" hidden><strong>Arquivo ainda indisponível</strong><p>Não há arquivo publicado para este dia no catálogo. Atualize a lista para conferir novamente.</p></div>
@@ -69,7 +69,7 @@
           <div class="panel extraction-forms">
             <form id="form-extracao" class="extraction-form">
               <h3>Novo pedido</h3>
-              <label for="extracao-linha-campo">Linha (código Olho Vivo)<input id="extracao-linha-campo" name="linha" inputmode="numeric" pattern="[0-9]{1,16}" required></label>
+              <label for="extracao-linha-campo" data-dica="O letreiro da linha, como aparece no ônibus. Quem já sabe o código numérico do Olho Vivo pode digitá-lo direto."><span class="rotulo">Linha</span><input id="extracao-linha-campo" maxlength="64" placeholder="Ex.: 8000-10" list="linhas-extracao" autocomplete="off" required></label><datalist id="linhas-extracao"></datalist><label for="extracao-sentido">Sentido<select id="extracao-sentido"><option value="1">Ida</option><option value="2">Volta</option></select></label><input type="hidden" name="linha" id="extracao-codigo">
               <label for="extracao-inicio">Primeiro dia<input id="extracao-inicio" name="inicio" type="date" required></label>
               <label for="extracao-fim">Último dia (inclusive)<input id="extracao-fim" name="fim" type="date" required></label>
               <label for="extracao-formato-campo">Formato<select id="extracao-formato-campo" name="formato"><option value="PARQUET">Parquet</option><option value="CSV">CSV</option></select></label>

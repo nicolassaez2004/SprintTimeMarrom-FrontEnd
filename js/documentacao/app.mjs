@@ -54,7 +54,7 @@ async function carregarDicionario() {
     const resposta = await fetch(enderecos.dicionario, { headers: { Accept: 'application/json' } });
     const corpo = await resposta.json().catch(() => null);
     if (!resposta.ok || !corpo) {
-      throw new Error(corpo?.erro?.mensagem || `O serviço respondeu com erro (HTTP ${resposta.status}).`);
+      throw new Error(corpo?.erro?.mensagem || 'O serviço respondeu com um erro. Tente de novo em alguns instantes.');
     }
     mostrarFicha(corpo);
     mostrarCampos(camposDoDicionario(corpo));

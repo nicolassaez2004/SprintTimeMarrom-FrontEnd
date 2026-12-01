@@ -197,7 +197,10 @@ import {
     if (!Number.isFinite(seconds) || seconds < 0) return 'idade não informada';
     if (seconds < 60) return `há ${Math.ceil(seconds)} s`;
     const minutes = Math.floor(seconds / 60);
-    return `há ${minutes} min`;
+    if (minutes < 60) return `há ${minutes} min`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 48) return `há ${hours} h`;
+    return `há ${Math.floor(hours / 24)} dias`;
   }
 
   function markerFor(vehicle, isFresh) {
@@ -351,7 +354,7 @@ import {
     if (visualizacao !== 'onibus') return;
     if (preservarErro && message.classList.contains('error')) return;
     if (quantidade === 0 && positionStore.obter().length === 0) {
-      setMessage('empty', 'Nenhuma posição disponível', 'Não há posições coletadas nas últimas 24 h. Isso não indica que a frota esteja parada.');
+      setMessage('empty', 'Nenhuma posição disponível', 'A coleta não trouxe posições nas últimas 24 h, o que não indica frota parada. Veja em Saúde da plataforma se a coleta está funcionando.');
     } else if (quantidade === 0) {
       setMessage('empty', 'Nenhum veículo para este filtro', 'Tente outra linha ou aguarde a próxima atualização.');
     } else {
@@ -485,7 +488,7 @@ import {
       const corpo = await resposta.json().catch(() => null);
       if (!resposta.ok || !corpo) {
         throw new Error(corpo?.erro?.mensagem || (resposta.status === 503
-          ? 'O serviço está indisponível agora.' : `Resposta inesperada (HTTP ${resposta.status}).`));
+          ? 'O serviço está indisponível agora. Tente de novo em alguns instantes.' : 'O serviço respondeu com um erro. Tente de novo em alguns instantes.'));
       }
       if (contextoController !== controller) return;
       desenharContexto(corpo);
@@ -559,7 +562,7 @@ import {
         return loadPositions();
       }
       if (!response.ok) {
-        const error = new Error(payload?.erro?.mensagem || `HTTP_${response.status}`);
+        const error = new Error(payload?.erro?.mensagem || 'O serviço de posições respondeu com um erro. Tente de novo em alguns instantes.');
         error.status = response.status;
         throw error;
       }
