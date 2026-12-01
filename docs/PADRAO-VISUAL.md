@@ -65,7 +65,8 @@ Não remova essa linha.
 - Basta pôr `data-dica="texto"` em qualquer elemento, inclusive nos criados pelo JavaScript.
 - A dica aparece ao passar o mouse, ao focar com o teclado ou ao tocar. É lida pelos leitores de
   tela (`aria-description`) e fecha com Esc.
-- Um sublinhado pontilhado indica os textos que têm dica.
+- O cursor de ajuda indica os textos que têm dica; o sublinhado pontilhado aparece ao passar o
+  mouse.
 - A dica é curta: uma ou duas frases sobre o que a caixa quer dizer. Dado não vai em dica.
 
 ## Página nova
