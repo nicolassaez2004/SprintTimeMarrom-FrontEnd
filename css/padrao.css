@@ -1,0 +1,116 @@
+/* Padrão comum do Observa SP, carregado por último em todas as páginas.
+
+   Uma página = título, uma frase, um formulário com o essencial ("Mais opções" recolhido),
+   o resultado e "Como ler" recolhido no fim. O menu é desenhado como uma linha de ônibus:
+   cada página é uma parada; a atual é a parada preenchida. */
+
+:root {
+  --bg: #f4f5f1;
+  --surface: #ffffff;
+  --text: #1f2b24;
+  --muted: #56625a;
+  --border: #dfe4dc;
+  --brown: #6f4d39;
+  --brown-dark: #563a2a;
+  --brown-soft: #f1e9e1;
+  --linha: #cfd6cc;
+  font-size: 15px;
+}
+
+body { background: var(--bg); color: var(--text); }
+
+/* ---------- Menu (linha com paradas) ---------- */
+.sidebar { width: 250px; padding: 28px 18px 20px; gap: 0; overflow-y: auto; }
+.sidebar-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sidebar .brand { margin: 0 6px 30px; }
+.menu-botao { display: none; }
+.navegacao { display: block; }
+.nav-grupo { margin: 18px 10px 6px; color: var(--muted); font-size: 12.5px; font-weight: 600; letter-spacing: 0; }
+.nav-grupo:first-child { margin-top: 0; }
+.nav-lista { list-style: none; margin: 0 0 0 14px; padding: 0 0 0 0; border-left: 2px solid var(--linha); }
+.nav-lista li { position: relative; }
+.sidebar .nav-link { position: relative; display: block; min-height: 0; margin: 0; padding: 8px 10px 8px 20px; border-radius: 0 7px 7px 0; color: var(--text); font-size: 14px; line-height: 1.35; }
+.sidebar .nav-link::before { content: ""; position: absolute; left: -7px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border: 2px solid var(--linha); border-radius: 50%; background: var(--surface); box-sizing: border-box; }
+.sidebar .nav-link:hover { background: #eef0ea; }
+.sidebar .nav-link:hover::before { border-color: var(--brown); }
+.sidebar .nav-link[aria-current="page"] { color: var(--brown); background: var(--brown-soft); font-weight: 650; }
+.sidebar .nav-link[aria-current="page"]::before { border-color: var(--brown); background: var(--brown); width: 12px; height: 12px; left: -8px; margin-top: -6px; }
+.sidebar-rodape { margin: auto 10px 0; padding-top: 22px; color: var(--muted); font-size: 12px; }
+.workspace { margin-left: 250px; }
+
+/* ---------- Página ---------- */
+main { max-width: 1240px; padding: 36px 40px 0; }
+.page-heading { display: block; margin-bottom: 22px; }
+.page-heading h1, main h1 { font-size: 27px; line-height: 1.2; letter-spacing: -0.4px; font-weight: 650; margin-bottom: 8px; }
+.page-heading p { max-width: 68ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.page-heading .button { margin-top: 14px; }
+h2 { font-size: 18px; letter-spacing: -0.2px; }
+
+/* ---------- Formulários: um bloco, campos alinhados, ação principal no fim ---------- */
+main label { font-size: 13.5px; font-weight: 600; color: var(--text); }
+main label > span, main legend > span { font-weight: 400; color: var(--muted); }
+main input:not([type=checkbox]):not([type=radio]), main select { height: 42px; border-radius: 7px; border-color: #cfd6cc; font-size: 14.5px; }
+main input:not([type=checkbox]):not([type=radio]):hover, main select:hover { border-color: #aeb8ab; }
+.button { min-height: 42px; padding: 9px 18px; border-radius: 7px; font-size: 14px; font-weight: 600; gap: 8px; }
+.button.primary { background: var(--brown); color: #fff; }
+.button.primary:hover { background: var(--brown-dark); }
+.button.secondary { background: var(--surface); border-color: #cfd6cc; color: var(--text); }
+.button.secondary:hover { border-color: var(--brown); color: var(--brown); }
+.filters, .series-filtros, .mapa-filtros { border-radius: 10px; border-color: var(--border); }
+
+/* "Mais opções": campos opcionais ficam recolhidos e não competem com o essencial. */
+.mais-opcoes { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 12px; }
+.mais-opcoes > summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--brown); font-weight: 600; font-size: 14px; list-style: none; }
+.mais-opcoes > summary::-webkit-details-marker { display: none; }
+.mais-opcoes > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; }
+.mais-opcoes[open] > summary::before { transform: rotate(45deg); }
+.mais-opcoes > summary small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.mais-opcoes-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 14px; }
+.mais-opcoes-campos label { display: grid; gap: 6px; }
+.ajuda { color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.45; }
+
+/* "Como ler": explicação disponível sem ocupar a tela. */
+.como-ler { margin: 28px 0 30px; border-top: 1px solid var(--border); padding-top: 18px; }
+.como-ler > summary { cursor: pointer; font-size: 16px; font-weight: 600; list-style: none; display: inline-flex; gap: 8px; align-items: center; }
+.como-ler > summary::-webkit-details-marker { display: none; }
+.como-ler > summary::before { content: "?"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--muted); color: var(--muted); font-size: 12px; }
+.como-ler > div, .como-ler > p { margin-top: 14px; }
+.como-ler p, .method p { color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 75ch; }
+.method > div { gap: 22px; }
+
+/* ---------- Mensagens, painéis e rodapé ---------- */
+.message { font-size: 14px; border-radius: 8px; }
+.message h2 { font-size: 15.5px; }
+.panel { border-radius: 10px; border-color: var(--border); }
+.loading { font-size: 14px; border-radius: 10px; }
+footer { font-size: 12px; color: var(--muted); }
+
+/* ---------- Página inicial: o mapa ocupa a área toda (não há mais barra superior) ---------- */
+#painel-mapa { margin: -36px -40px 0; }
+#mapa-incorporado { height: max(730px, 100dvh); }
+
+/* ---------- Telas médias ---------- */
+@media (max-width: 1150px) {
+  .sidebar { width: 220px; padding-left: 12px; padding-right: 12px; }
+  .workspace { margin-left: 220px; }
+  main { padding: 30px 26px 0; }
+  #painel-mapa { margin: -30px -26px 0; }
+}
+
+/* ---------- Celular: marca + botão Menu; a linha aparece ao abrir ---------- */
+@media (max-width: 800px) {
+  .sidebar { position: sticky; top: 0; z-index: 30; width: auto; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--border); display: block; overflow: visible; }
+  .sidebar .brand { margin: 0; font-size: 22px; }
+  .sidebar .brand small { display: none; }
+  .brand-icon { min-width: 32px; height: 34px; }
+  .menu-botao { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid #cfd6cc; border-radius: 7px; background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; }
+  .sidebar .navegacao { display: none; padding: 8px 0 6px; }
+  .sidebar.menu-aberto .navegacao { display: block; }
+  .sidebar .nav-link { font-size: 15px; padding: 10px 12px 10px 20px; }
+  .sidebar-rodape { display: none; }
+  .workspace { margin-left: 0; }
+  main { padding: 22px 16px 0; }
+  .page-heading h1, main h1 { font-size: 23px; }
+  #painel-mapa { margin: -22px -16px 0; }
+  #mapa-incorporado { height: max(640px, calc(100dvh - 65px)); }
+}

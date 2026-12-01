@@ -135,3 +135,17 @@
   .ranking-scroll td { padding: 7px 0; border: 0; }
   .ranking-scroll td::before { content: attr(data-label); display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
 }
+
+/* Fluxo simplificado: linha, indicador, sentido e período à vista; o resto em "Mais opções". */
+.series-filtros { grid-template-columns: 1.1fr 1.6fr .8fr; align-items: end; }
+.series-filtros label, .series-filtros legend { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.series-filtros fieldset.periodo-filtro { grid-column: span 2; }
+.series-filtros .acoes-filtros { grid-column: auto; align-self: end; }
+.series-filtros .mais-opcoes fieldset { grid-column: auto; }
+.series-filtros .nota-faixa { margin: 12px 0 0; font-size: 13px; }
+@media (max-width: 1050px) { .series-filtros fieldset.periodo-filtro { grid-column: 1 / -1; } }
+details.ranking-panel > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+details.ranking-panel > summary::-webkit-details-marker { display: none; }
+details.ranking-panel > summary::after { content: "Abrir"; flex: none; padding: 8px 14px; border: 1px solid #cfd6cc; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--text); }
+details.ranking-panel[open] > summary::after { content: "Fechar"; }
+details.ranking-panel[open] > summary { margin-bottom: 18px; }

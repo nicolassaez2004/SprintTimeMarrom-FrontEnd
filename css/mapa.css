@@ -145,3 +145,13 @@ select:disabled { color:#aab1ac; }
 @media (max-width: 700px) {
   .context-note { left:14px; right:14px; bottom:auto; top:64px; transform:none; max-width:none; }
 }
+
+/* Padrão comum do site (css/padrao.css): mesmas cores e rótulos sem caixa alta. */
+:root { --text: #1f2b24; --muted: #56625a; --border: #dfe4dc; --brown: #6f4d39; --brown-dark: #563a2a; color: var(--text); font-size: 15px; }
+body { background: #f4f5f1; }
+.intro { padding: 26px 0 20px; }
+.select-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+.line-filter, .color-filter, .view-filter, .moment-filter { border-color: var(--border); border-radius: 10px; }
+h1 { font-size: 27px; font-weight: 650; letter-spacing: -0.4px; line-height: 1.2; margin-bottom: 8px; }
+.intro-copy { font-size: 15px; }
+@media (max-width: 800px) { h1 { font-size: 23px; } }

@@ -10,52 +10,72 @@
   <link rel="stylesheet" href="css/qualidade.css">
   <link rel="stylesheet" href="css/series.css">
   <script type="module" src="js/series/app.mjs"></script>
+  <link rel="stylesheet" href="css/padrao.css">
+  <script type="module" src="js/comum/menu.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o histórico</a>
-  <aside class="sidebar">
-    <a class="brand" href="./" aria-label="Observa SP, início">
-      <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 3v8m8-8v8M8 19v2m8-2v2"/><circle cx="8.5" cy="15.5" r=".7"/><circle cx="15.5" cy="15.5" r=".7"/></svg></span>
-      <span>observa<span class="brand-sp">sp</span><small>Auditoria cidadã do transporte</small></span>
-    </a>
-    <p class="nav-caption">DADOS ABERTOS</p>
-    <nav aria-label="Navegação principal">
-      <a class="nav-link" href="./#mapa"><span aria-hidden="true">◎</span> Ônibus ao vivo</a>
-      <a class="nav-link" href="./#qualidade"><span aria-hidden="true">▥</span> Qualidade da coleta</a>
-      <a class="nav-link" href="./#acervo"><span aria-hidden="true">▤</span> Acervo oficial</a>
-      <a class="nav-link" href="brutos.html"><span aria-hidden="true">↓</span> Dados brutos</a>
-      <a class="nav-link active" href="series.html" aria-current="page"><span aria-hidden="true">◷</span> Histórico por linha</a>
-      <a class="nav-link" href="associacoes.html"><span aria-hidden="true">≈</span> Relatório de associações</a>
-      <a class="nav-link" href="indicadores-mapa.html"><span aria-hidden="true">⌖</span> Mapa de indicadores</a>
-      <a class="nav-link" href="saude.html"><span aria-hidden="true">♥</span> Saúde da plataforma</a>
-
+  <aside class="sidebar" id="menu-principal">
+    <div class="sidebar-topo">
+      <a class="brand" href="./" aria-label="Observa SP, início">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 3v8m8-8v8M8 19v2m8-2v2"/><circle cx="8.5" cy="15.5" r=".7"/><circle cx="15.5" cy="15.5" r=".7"/></svg></span>
+        <span>observa<span class="brand-sp">sp</span><small>Auditoria cidadã do transporte</small></span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+    </div>
+    <nav id="navegacao" class="navegacao" aria-label="Navegação principal">
+      <p class="nav-grupo" id="grupo-0">Agora</p>
+      <ul class="nav-lista" aria-labelledby="grupo-0">
+        <li><a class="nav-link" href="./#mapa">Ônibus ao vivo</a></li>
+      </ul>
+      <p class="nav-grupo" id="grupo-1">Dados abertos</p>
+      <ul class="nav-lista" aria-labelledby="grupo-1">
+        <li><a class="nav-link" href="documentacao.html">Documentação</a></li>
+        <li><a class="nav-link" href="brutos.html">Baixar dados</a></li>
+        <li><a class="nav-link" href="series.html" aria-current="page">Histórico por linha</a></li>
+        <li><a class="nav-link" href="./#acervo">Acervo oficial</a></li>
+      </ul>
+      <p class="nav-grupo" id="grupo-2">Coleta</p>
+      <ul class="nav-lista" aria-labelledby="grupo-2">
+        <li><a class="nav-link" href="./#qualidade">Qualidade da coleta</a></li>
+        <li><a class="nav-link" href="saude.html">Saúde da plataforma</a></li>
+      </ul>
+      <p class="nav-grupo" id="grupo-3">Análises</p>
+      <ul class="nav-lista" aria-labelledby="grupo-3">
+        <li><a class="nav-link" href="indicadores-mapa.html">Mapa de indicadores</a></li>
+        <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
+      </ul>
     </nav>
-    <div class="sidebar-note"><span class="note-label">ACOMPANHE NO TEMPO</span><p>Uma linha, seus resultados e os intervalos em que ainda faltam dados.</p><span>Desenvolvido pelo Time Marrom</span></div>
+    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
   </aside>
   <div class="workspace">
-    <header class="topbar"><span>São Paulo <span class="separator">/</span> Histórico por linha</span><span class="public-pill">Acesso público</span></header>
     <main id="conteudo" tabindex="-1">
-      <div class="page-heading"><div><p class="eyebrow">INDICADORES DA OPERAÇÃO</p><h1>Histórico por linha</h1><p>Consulte o desempenho de uma linha, desde o início da coleta.</p></div><span class="timezone">Horário de São Paulo<br><strong>America/Sao_Paulo</strong></span></div>
+      <div class="page-heading"><div><h1>Histórico por linha</h1><p>Consulte o desempenho de uma linha, desde o início da coleta.</p></div></div>
       <form id="filtros-series" class="series-filtros" aria-label="Filtros do histórico">
         <label class="linha-filtro" for="linha">Linha<input id="linha" name="linha" placeholder="Ex.: 3762-10" maxlength="64" list="linhas" autocomplete="off" required><datalist id="linhas"></datalist></label>
-        <label for="sentido">Sentido<select id="sentido" name="sentido"><option value="0">Ida</option><option value="1">Volta</option></select></label>
         <label class="indicador-filtro" for="tipo">Indicador<select id="tipo" name="tipo"><option value="PONTUALIDADE_VIAGENS">Pontualidade das saídas</option><option value="CUMPRIMENTO_VIAGENS">Cumprimento das viagens</option><option value="REGULARIDADE_INTERVALOS">Regularidade dos intervalos</option><option value="ESPERA_ESTIMADA">Espera estimada e excesso de espera</option></select></label>
-        <label class="parada-filtro" for="parada">Parada <span>· para regularidade e espera</span><input id="parada" name="parada" placeholder="Código da parada" maxlength="64" autocomplete="off"></label>
-        <fieldset><legend>Período <span>· deixe vazio para todo o histórico</span></legend><div class="par-filtros"><label for="inicio">Data inicial<input id="inicio" name="inicio" type="date"></label><label for="fim">Data final<input id="fim" name="fim" type="date"></label></div></fieldset>
-        <fieldset><legend>Faixa diária <span>· opcional</span></legend><div class="par-filtros"><label for="hora_inicio">De<input id="hora_inicio" name="hora_inicio" type="time"></label><label for="hora_fim">Até<input id="hora_fim" name="hora_fim" type="time"></label></div></fieldset>
-        <div class="acoes-filtros"><button class="button primary" type="submit">Consultar histórico</button><button class="button secondary" type="reset">Limpar</button><p>Os filtros são mantidos neste endereço.</p></div>
+        <label for="sentido">Sentido<select id="sentido" name="sentido"><option value="0">Ida</option><option value="1">Volta</option></select></label>
+        <fieldset class="periodo-filtro"><legend>Período <span>(vazio = todo o histórico)</span></legend><div class="par-filtros"><label for="inicio">De<input id="inicio" name="inicio" type="date"></label><label for="fim">Até<input id="fim" name="fim" type="date"></label></div></fieldset>
+        <div class="acoes-filtros"><button class="button primary" type="submit">Ver histórico</button><button class="button secondary" type="reset">Limpar</button></div>
+        <details class="mais-opcoes">
+          <summary>Mais opções <small>parada e faixa de horário</small></summary>
+          <div class="mais-opcoes-campos">
+            <label class="parada-filtro" for="parada">Só uma parada <span>(regularidade e espera)</span><input id="parada" name="parada" placeholder="Código da parada" maxlength="64" autocomplete="off"></label>
+            <fieldset><legend>Faixa de horário do dia</legend><div class="par-filtros"><label for="hora_inicio">De<input id="hora_inicio" name="hora_inicio" type="time"></label><label for="hora_fim">Até<input id="hora_fim" name="hora_fim" type="time"></label></div></fieldset>
+          </div>
+          <p class="nota-faixa ajuda">A faixa usa só os resultados de janelas que cabem inteiras nas horas escolhidas. Uma faixa como 22:00–02:00 atravessa a meia-noite.</p>
+        </details>
       </form>
-      <p class="nota-faixa">A faixa diária usa apenas resultados calculados para janelas que caibam inteiras nas horas escolhidas. Uma faixa como 22:00–02:00 atravessa a meia-noite.</p>
-      <p id="orientacao" class="series-vazio">Escolha uma linha para consultar os indicadores publicados. Não é necessário entrar em uma conta.</p>
+      <p id="orientacao" class="series-vazio">Digite uma linha e clique em Ver histórico.</p>
       <p id="carregando-series" class="loading" role="status" hidden>Buscando o histórico da linha…</p>
       <section id="erro-series" class="message error" role="alert" hidden><div><h2>Não foi possível consultar</h2><p id="erro-texto"></p></div><button id="tentar-series" class="button secondary" type="button">Tentar novamente</button></section>
       <div id="resultado-series" hidden>
         <p id="cenario-sintetico" class="message warning" hidden><strong>Cenário de teste.</strong> Dados sintéticos; não representam a operação real.</p>
-        <section class="resumo-series" aria-label="Contexto da consulta"><div><p class="eyebrow">RESULTADOS PUBLICADOS</p><h2 id="titulo-resultado"></h2><p id="resumo-filtros"></p></div><div><span>Histórico disponível para este indicador</span><strong id="limites-historico"></strong><small id="inicio-coleta"></small><small id="estado-atualizacao"></small><small id="estado-consolidacao"></small></div></section>
+        <section class="resumo-series" aria-label="Contexto da consulta"><div><h2 id="titulo-resultado"></h2><p id="resumo-filtros"></p></div><div><span>Histórico disponível para este indicador</span><strong id="limites-historico"></strong><small id="inicio-coleta"></small><small id="estado-atualizacao"></small><small id="estado-consolidacao"></small></div></section>
         <p id="aviso-atualizacao" class="message warning" role="status" hidden></p>
         <p id="sem-resultados" class="series-vazio" role="status" hidden>Nenhum resultado publicado para estes filtros. Ausência de resultado não significa valor zero.</p>
         <section id="exportacao-painel" class="panel exportacao-painel" aria-label="Exportar painel exibido" hidden>
-          <div><span class="exportacao-painel-etiqueta">RECORTE EXIBIDO</span><h2>Exportar a versão exibida</h2><p>O CSV traz todos os resultados destes filtros (todas as páginas) na mesma versão dos dados da tela, com unidades, contagens, qualidade da coleta, fonte e licença. Use o botão de cada gráfico para baixar a imagem SVG da página exibida.</p><small id="versao-painel"></small></div>
+          <div><h2>Exportar a versão exibida</h2><p>O CSV traz todos os resultados destes filtros (todas as páginas) na mesma versão dos dados da tela, com unidades, contagens, qualidade da coleta, fonte e licença. Use o botão de cada gráfico para baixar a imagem SVG da página exibida.</p><small id="versao-painel"></small></div>
           <button id="baixar-painel-csv" class="button primary" type="button"><span aria-hidden="true">↓</span> Baixar CSV desta versão</button>
           <p id="status-painel-csv" role="status" aria-live="polite"></p>
         </section>
@@ -70,16 +90,15 @@
           <p id="status-csv" role="status" aria-live="polite"></p>
         </section>
       </div>
-      <section id="ranking-atrasos" class="panel ranking-panel" aria-labelledby="titulo-ranking">
-        <div class="ranking-cabecalho"><div><p class="eyebrow">ATRASOS AO LONGO DO PERCURSO</p><h2 id="titulo-ranking">Ranking mensal de trechos</h2><p>Veja onde o atraso mais aumentou entre paradas consecutivas, conforme o ranking publicado.</p></div><span class="small-tag">Acesso público</span></div>
+      <details id="ranking-atrasos" class="panel ranking-panel">
+        <summary class="ranking-cabecalho"><div><h2 id="titulo-ranking">Ranking mensal: onde o atraso mais aumenta</h2><p>Trechos entre paradas consecutivas, num mês inteiro. Independe dos filtros do histórico acima.</p></div></summary>
         <form id="filtros-ranking" class="ranking-filtros" aria-label="Filtros do ranking mensal">
           <label for="ranking-mes">Mês<input id="ranking-mes" name="mes" type="month" min="0001-01" max="9999-11" required></label>
-          <label for="ranking-linha">Linha · opcional<input id="ranking-linha" name="linha" maxlength="64" placeholder="Todas as linhas" list="linhas"></label>
+          <label for="ranking-linha">Linha <span>(opcional)</span><input id="ranking-linha" name="linha" maxlength="64" placeholder="Todas as linhas" list="linhas"></label>
           <label for="ranking-sentido">Sentido<select id="ranking-sentido" name="sentido"><option value="">Todos os sentidos</option><option value="0">Ida</option><option value="1">Volta</option></select></label>
           <button type="submit" class="button primary">Consultar ranking</button>
         </form>
-        <p class="ranking-ajuda">Este ranking usa o mês inteiro. As datas, a faixa diária e o indicador do histórico acima não alteram essa consulta.</p>
-        <p id="ranking-carregando" class="loading" role="status" hidden>Buscando o ranking publicado…</p>
+                <p id="ranking-carregando" class="loading" role="status" hidden>Buscando o ranking publicado…</p>
         <section id="ranking-erro" class="message error" role="alert" hidden><div><h3>Ranking indisponível</h3><p id="ranking-erro-texto"></p></div><button id="ranking-tentar" class="button secondary" type="button">Tentar novamente</button></section>
         <div id="resultado-ranking" hidden>
           <p id="ranking-sintetico" class="message warning" hidden><strong>Cenário de teste.</strong> Dados sintéticos; não representam a operação real.</p>
@@ -89,7 +108,7 @@
           <p id="ranking-ordenacao" class="ranking-ajuda"></p>
         </div>
         <p class="ranking-leitura">Positivo: aumento do atraso. Negativo: redução. Zero: sem variação. A lista descreve variações observadas; não identifica suas causas.</p>
-      </section>
+      </details>
       <footer><span>Observa SP · Time Marrom</span><span>Fonte: indicadores operacionais publicados</span></footer>
     </main>
   </div>

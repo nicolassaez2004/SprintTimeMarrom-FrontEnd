@@ -73,3 +73,12 @@ footer { font-size: 14px; }
   .locais-scroll { max-height: none !important; overflow: visible !important; }
   #qualidade-mapa:not([hidden]) { display: block !important; }
 }
+
+/* Fluxo simplificado: indicador, recorte e período à vista; o resto em "Mais opções". */
+.mapa-filtros .acoes-mapa { grid-column: auto; align-self: end; }
+.mapa-filtros .mais-opcoes .acoes-redes { margin-top: 10px; }
+.mapa-filtros .mais-opcoes .ajuda { margin-top: 12px; }
+.ajuste-faixas { margin-top: 18px; padding-top: 14px; }
+.ajuste-faixas #cores-mapa fieldset { margin-top: 6px; padding-top: 0; border-top: 0; }
+.metodo-mapa.como-ler > div > p { margin-top: 0; margin-bottom: 10px; }
+@media (max-width: 600px) { .mapa-filtros .acoes-mapa .button { flex: 1; } }

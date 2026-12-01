@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Como os dados do Observa SP são coletados, o que cada arquivo contém e como usar a API pública.">
+  <meta name="theme-color" content="#6f4d39">
+  <title>Documentação · Observa SP</title>
+  <link rel="icon" href="assets/qualidade.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qualidade.css">
+  <link rel="stylesheet" href="css/documentacao.css">
+  <script type="module" src="js/documentacao/app.mjs"></script>
+  <link rel="stylesheet" href="css/padrao.css">
+  <script type="module" src="js/comum/menu.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para a documentação</a>
+  <aside class="sidebar" id="menu-principal">
+    <div class="sidebar-topo">
+      <a class="brand" href="./" aria-label="Observa SP, início">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 3v8m8-8v8M8 19v2m8-2v2"/><circle cx="8.5" cy="15.5" r=".7"/><circle cx="15.5" cy="15.5" r=".7"/></svg></span>
+        <span>observa<span class="brand-sp">sp</span><small>Auditoria cidadã do transporte</small></span>
+      </a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">Menu</button>
+    </div>
+    <nav id="navegacao" class="navegacao" aria-label="Navegação principal">
+      <p class="nav-grupo" id="grupo-0">Agora</p>
+      <ul class="nav-lista" aria-labelledby="grupo-0">
+        <li><a class="nav-link" href="./#mapa">Ônibus ao vivo</a></li>
+      </ul>
+      <p class="nav-grupo" id="grupo-1">Dados abertos</p>
+      <ul class="nav-lista" aria-labelledby="grupo-1">
+        <li><a class="nav-link" href="documentacao.html" aria-current="page">Documentação</a></li>
+        <li><a class="nav-link" href="brutos.html">Baixar dados</a></li>
+        <li><a class="nav-link" href="series.html">Histórico por linha</a></li>
+        <li><a class="nav-link" href="./#acervo">Acervo oficial</a></li>
+      </ul>
+      <p class="nav-grupo" id="grupo-2">Coleta</p>
+      <ul class="nav-lista" aria-labelledby="grupo-2">
+        <li><a class="nav-link" href="./#qualidade">Qualidade da coleta</a></li>
+        <li><a class="nav-link" href="saude.html">Saúde da plataforma</a></li>
+      </ul>
+      <p class="nav-grupo" id="grupo-3">Análises</p>
+      <ul class="nav-lista" aria-labelledby="grupo-3">
+        <li><a class="nav-link" href="indicadores-mapa.html">Mapa de indicadores</a></li>
+        <li><a class="nav-link" href="associacoes.html">Relatório de associações</a></li>
+      </ul>
+    </nav>
+    <p class="sidebar-rodape">Desenvolvido pelo Time Marrom</p>
+  </aside>
+  <div class="workspace">
+    <main id="conteudo" tabindex="-1">
+      <div class="page-heading"><div><h1>Documentação</h1><p>Como os dados são coletados, o que cada arquivo contém e como usar a API. Tudo é público e não exige conta.</p></div></div>
+
+      <section class="doc-secao" aria-labelledby="titulo-comecar">
+        <h2 id="titulo-comecar">Por onde começar</h2>
+        <dl class="doc-caminhos">
+          <div><dt><a href="./#mapa">Ônibus ao vivo</a></dt><dd>Ver onde a frota está agora, por linha.</dd></div>
+          <div><dt><a href="brutos.html">Baixar dados</a></dt><dd>Baixar os registros brutos de um dia, ou de uma linha num período, em Parquet ou CSV.</dd></div>
+          <div><dt><a href="series.html">Histórico por linha</a></dt><dd>Consultar pontualidade, cumprimento, regularidade e espera de uma linha ao longo do tempo.</dd></div>
+          <div><dt><a href="./#qualidade">Qualidade da coleta</a></dt><dd>Conferir, dia a dia, quando a coleta falhou e qual rede GTFS estava vigente.</dd></div>
+          <div><dt><a href="#api">API pública</a></dt><dd>Consultar os mesmos dados por programa.</dd></div>
+        </dl>
+      </section>
+
+      <section class="doc-secao" aria-labelledby="titulo-coleta">
+        <h2 id="titulo-coleta">Como a coleta funciona</h2>
+        <ol class="doc-passos">
+          <li><strong>Posições da frota.</strong> A cada 30 segundos, a plataforma consulta a API Olho Vivo da SPTrans e guarda as posições recebidas sem alterá-las. Cada consulta é um ciclo de coleta.</li>
+          <li><strong>Falhas ficam registradas.</strong> Quando a SPTrans ou a plataforma falham, o intervalo sem dados vira uma lacuna com início, fim e causa. Nenhuma posição é inventada para preencher o buraco.</li>
+          <li><strong>Rede de referência.</strong> O GTFS da SPTrans é guardado com data e hash. Cada dia usa a versão vigente naquele dia, para que linhas e paradas não mudem retroativamente.</li>
+          <li><strong>Indicadores.</strong> As posições são ligadas às linhas, as viagens são reconstruídas e os indicadores são publicados em janelas de 15 minutos, com a versão dos dados e do cálculo usados.</li>
+        </ol>
+        <p class="doc-nota">Sem dados não significa zero ônibus. Veja as lacunas em <a href="./#qualidade">Qualidade da coleta</a> e a disponibilidade do serviço em <a href="saude.html">Saúde da plataforma</a>.</p>
+      </section>
+
+      <section class="doc-secao" id="api" aria-labelledby="titulo-api">
+        <h2 id="titulo-api">API pública</h2>
+        <p>Sem login. Cada endereço IP pode fazer até 60 consultas por minuto; acima disso a resposta é 429, com o tempo de espera no cabeçalho <code>Retry-After</code>.</p>
+        <ul class="doc-links">
+          <li><a id="link-guia-api" href="#" target="_blank" rel="noopener noreferrer">Guia da API de indicadores</a> com exemplos de consulta.</li>
+          <li><a id="link-contrato-api" href="#" target="_blank" rel="noopener noreferrer">Contrato OpenAPI</a> para gerar clientes automaticamente.</li>
+        </ul>
+      </section>
+
+      <section class="doc-secao" id="dicionario" aria-labelledby="titulo-dicionario">
+        <h2 id="titulo-dicionario">Dicionário dos dados brutos</h2>
+        <p id="dicionario-carregando" class="loading" role="status">Carregando o dicionário…</p>
+        <section id="dicionario-erro" class="message error" role="alert" hidden><div><h2>Não foi possível carregar o dicionário</h2><p id="dicionario-erro-texto"></p></div><button id="dicionario-tentar" class="button secondary" type="button">Tentar novamente</button></section>
+        <div id="dicionario-conteudo" hidden>
+          <dl class="doc-ficha" id="dicionario-ficha"></dl>
+          <div class="doc-tabela"><table><caption class="sr-only">Campos do arquivo de registros brutos</caption><thead><tr><th scope="col">Campo</th><th scope="col">Tipo</th><th scope="col">Descrição</th></tr></thead><tbody id="dicionario-campos"></tbody></table></div>
+        </div>
+      </section>
+
+      <footer><span>Observa SP · Time Marrom</span><span>Dados públicos para análise</span></footer>
+    </main>
+  </div>
+</body>
+</html>
