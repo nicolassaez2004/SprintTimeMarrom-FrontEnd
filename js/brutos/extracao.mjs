@@ -5,6 +5,8 @@ import { numero } from '../comum/formatacao.mjs';
 import { consultarExtracao, PedidoNaoEncontrado, solicitarExtracao } from './extracao-cliente.mjs';
 import { corpoSolicitacao, descricaoEstado, ESTADOS, FINAIS } from './extracao-modelo.mjs';
 import { tamanhoArquivo } from './modelo.mjs';
+import { avisarNoCampo } from '../comum/campos.mjs';
+import { carregarCatalogo, codigoOlhoVivo, letreiroDoCodigo, linhaConhecida, mensagemLinhaDesconhecida } from '../comum/linhas.mjs';
 
 export const INTERVALO_EXTRACAO_MS = 5000;
 // Falha temporária (rede, 503 com Retry-After) não encerra o acompanhamento: nova
@@ -26,6 +28,26 @@ export function instalarExtracao({ base = API_BASE, intervaloMs = INTERVALO_EXTR
   if (!form) return null;
   // `vez` muda a cada troca de pedido: um POST que termina depois não assume o acompanhamento.
   let idAtual = null, timer = null, controle = null, enviando = false, falhas = 0, vez = 0;
+  // A pessoa informa o letreiro e o sentido; o pedido vai com o código interno do Olho Vivo.
+  let catalogo = null;
+  const lista = el('linhas-extracao');
+  // Só na página de verdade (onde existe a lista de sugestões) o catálogo é carregado.
+  if (typeof HTMLDataListElement !== 'undefined' && lista instanceof HTMLDataListElement) {
+    carregarCatalogo().then(c => {
+      catalogo = c;
+      if (c) lista.replaceChildren(...Object.keys(c.linhas).map(l => new Option('', l)));
+    });
+  }
+  function codigoDaLinha() {
+    const campo = el('extracao-linha-campo');
+    const texto = String(campo?.value ?? '').trim() || String(form.elements.linha?.value ?? '').trim();
+    if (/^[0-9]{1,16}$/.test(texto)) return texto;  // atalho: o código Olho Vivo direto
+    if (!catalogo) return avisarNoCampo(campo, 'A lista de linhas ainda está carregando. Tente de novo em instantes.') || null;
+    if (!linhaConhecida(catalogo, texto)) return avisarNoCampo(campo, mensagemLinhaDesconhecida(catalogo, texto)) || null;
+    const codigo = codigoOlhoVivo(catalogo, texto, el('extracao-sentido').value);
+    if (!codigo) return avisarNoCampo(campo, 'Esta linha não tem registro do Olho Vivo neste sentido. Escolha o outro sentido.') || null;
+    return codigo;
+  }
 
   function lembrar(id) {
     armazenamento.gravar(id);
@@ -50,7 +72,8 @@ export function instalarExtracao({ base = API_BASE, intervaloMs = INTERVALO_EXTR
     estado.setAttribute('data-estado', p.estado);
     el('descricao-estado').textContent = descricaoEstado(p);
     el('extracao-id').textContent = p.id;
-    el('extracao-linha').textContent = p.linha;
+    const origem = letreiroDoCodigo(catalogo, p.linha);
+    el('extracao-linha').textContent = origem ? `${origem.letreiro} (${origem.sentido === '1' ? 'ida' : 'volta'})` : p.linha;
     el('extracao-periodo').textContent = `${dataHora(p.periodo.inicio)} a ${dataHora(p.periodo.fim)} (fim exclusivo)`;
     el('extracao-formato').textContent = p.formato;
     el('extracao-solicitado').textContent = dataHora(p.solicitado_em);
@@ -128,6 +151,10 @@ export function instalarExtracao({ base = API_BASE, intervaloMs = INTERVALO_EXTR
   form.addEventListener('submit', async evento => {
     evento.preventDefault();
     if (enviando || !form.reportValidity()) return;
+    const codigo = codigoDaLinha();
+    if (!codigo) return;
+    const oculto = el('extracao-codigo');
+    if (oculto) oculto.value = codigo;
     enviando = true;
     const status = el('status-solicitacao');
     el('solicitar-extracao').disabled = true;

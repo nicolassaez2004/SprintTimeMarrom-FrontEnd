@@ -3,6 +3,8 @@ import { escapar as h } from '../comum/formatacao.mjs';
 import { dataHora, valorFormatado } from '../series/modelo.mjs';
 import { buscarMapa, buscarRedes } from './cliente.mjs';
 import { criarMapa } from './mapa.mjs';
+import { avisarNoCampo, ligarPeriodo, periodoInvertido } from '../comum/campos.mjs';
+import { carregarCatalogo, linhaConhecida, mensagemLinhaDesconhecida } from '../comum/linhas.mjs';
 import { CAMPOS_MAPA, CORES, COR_AUSENCIA, classeDaFeicao, codigoFeicao, cortesPadrao,
   legendaFaixas, nomeFeicao, normalizarBusca, parametrosMapa, qualidadeDoRecorte, recortesDaPagina, selecaoInicial, territorial,
   textoQualidade, validarCortes } from './modelo.mjs';
@@ -175,14 +177,36 @@ function restaurar() {
   el('base-agregacao').hidden = !territorial(f.escopo);
 }
 
-form.addEventListener('submit', e => { e.preventDefault(); void consultar({ resetar: true }); });
+// Consulta só ao clicar em "Ver no mapa": mudar um campo não gasta consulta. Período, indicador,
+// sentido ou linha novos podem ter outra rede; a escolha é refeita na próxima consulta (uma
+// escolha manual que continue válida é mantida).
+let redesDesatualizadas = false, catalogo = null, linhaAvisada = '';
+carregarCatalogo().then(c => {
+  catalogo = c;
+  if (c) el('linhas-mapa').innerHTML = Object.keys(c.linhas).map(l => `<option value="${h(l)}"></option>`).join('');
+});
+ligarPeriodo(form.elements.inicio, form.elements.fim);
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const campoLinha = form.elements.linha, linha = campoLinha.value.trim();
+  if (linha && catalogo && !linhaConhecida(catalogo, linha) && linhaAvisada !== linha) {
+    linhaAvisada = linha;
+    avisarNoCampo(campoLinha, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver no mapa.`);
+    return;
+  }
+  if (periodoInvertido(form.elements.inicio, form.elements.fim)) {
+    avisarNoCampo(form.elements.fim, 'O fim deve ser depois do início.');
+    return;
+  }
+  const redes = redesDesatualizadas;
+  redesDesatualizadas = false;
+  void consultar({ resetar: true, redes });
+});
 form.addEventListener('change', e => {
   if (e.target.name === 'escopo') { form.elements.codigo.value = ''; el('base-agregacao').hidden = !territorial(form.elements.escopo.value); }
   if (form.elements.tipo.value !== ultimoTipo) { ultimoTipo = form.elements.tipo.value; preencherCortes(cortesPadrao(ultimoTipo)); }
-  // Período, indicador, sentido ou linha novos podem ter outra rede: a escolha é refeita
-  // (uma escolha manual que continue válida é mantida).
-  const redes = ['inicio', 'fim', 'tipo', 'sentido', 'linha'].includes(e.target.name);
-  void consultar({ resetar: true, redes });
+  if (['inicio', 'fim', 'tipo', 'sentido', 'linha'].includes(e.target.name)) redesDesatualizadas = true;
+  // Trocar a rede à mão vale na próxima consulta, sem disparar uma agora.
 });
 form.addEventListener('reset', e => { e.preventDefault(); history.replaceState(null, '', location.pathname); restaurar(); void consultar({ redes: true }); });
 el('buscar-redes').addEventListener('click', () => { void consultar({ redes: true, resetar: true }); });

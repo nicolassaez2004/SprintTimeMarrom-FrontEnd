@@ -1,4 +1,6 @@
 import { API_BASE } from '../comum/config.mjs';
+import { avisarNoCampo } from '../comum/campos.mjs';
+import { carregarCatalogo, linhaConhecida, mensagemLinhaDesconhecida } from '../comum/linhas.mjs';
 import { escapar as h } from '../comum/formatacao.mjs';
 import { dataHora } from './modelo.mjs';
 import { buscarRanking } from './ranking-cliente.mjs';
@@ -47,7 +49,18 @@ export function instalarRanking() {
       if (controle === atual) { el('ranking-carregando').hidden = true; form.removeAttribute('aria-busy'); }
     }
   }
-  form.addEventListener('submit', e => { e.preventDefault(); void consultar(); });
+  let catalogo = null, linhaAvisada = '';
+  carregarCatalogo().then(c => { catalogo = c; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const campo = form.elements.linha, linha = campo?.value.trim() ?? '';
+    if (linha && catalogo && !linhaConhecida(catalogo, linha) && linhaAvisada !== linha) {
+      linhaAvisada = linha;
+      avisarNoCampo(campo, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver ranking.`);
+      return;
+    }
+    void consultar();
+  });
   form.addEventListener('change', () => { void consultar(); });
   el('ranking-tentar').addEventListener('click', () => { void consultar(); });
   void consultar();

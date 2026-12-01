@@ -57,7 +57,7 @@
         <details class="mais-opcoes">
           <summary data-dica="Filtrar por uma linha ou um local, ou escolher outra versão da rede.">Mais opções</summary>
           <div class="mais-opcoes-campos">
-            <label for="linha">Só uma linha<input id="linha" name="linha" maxlength="64" placeholder="Ex.: 3762-10"></label>
+            <label for="linha">Só uma linha<input id="linha" name="linha" maxlength="64" placeholder="Ex.: 3762-10" list="linhas-mapa" autocomplete="off"><datalist id="linhas-mapa"></datalist></label>
             <label for="codigo">Só um local<input id="codigo" name="codigo" maxlength="64" placeholder="Código da parada, trecho ou região"></label>
             <label id="base-agregacao" for="base" hidden>Somar a região a partir de<select id="base" name="base"><option value="parada">Paradas</option><option value="trecho">Trechos</option></select></label>
             <label for="versao_gtfs_id" data-dica="A rede fixa a localização das paradas e trechos. Sem escolha, vale a mais recente com indicadores no período."><span class="rotulo">Rede (versão do GTFS)</span><select id="versao_gtfs_id" name="versao_gtfs_id"><option value="">Escolhida automaticamente</option></select></label>

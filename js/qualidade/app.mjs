@@ -2,6 +2,7 @@ import { consultarQualidade } from './cliente.mjs';
 import { API_BASE } from '../comum/config.mjs';
 import { escapar as h, numero, percentual, hojeSP, somarDias, dataValida, dataCurta, diaSemana, dataExtensa, horario } from '../comum/formatacao.mjs';
 import { SITUACOES, validarPeriodo, fimNoDia, causa, recorteLacuna } from './modelo.mjs';
+import { avisarNoCampo, ligarPeriodo } from '../comum/campos.mjs';
 
 const el = id => document.getElementById(id);
 let relatorio = null, indice = 0, requisicao = null;
@@ -10,6 +11,7 @@ const hoje = hojeSP();
 el('inicio').max = el('fim').max = hoje;
 el('inicio').value = dataValida(parametros.get('inicio') || '') ? parametros.get('inicio') : somarDias(hoje, -6);
 el('fim').value = dataValida(parametros.get('fim') || '') ? parametros.get('fim') : hoje;
+ligarPeriodo(el('inicio'), el('fim'));
 
 function erroConsulta(mensagem) {
   el('erro-texto').textContent = mensagem;
@@ -23,8 +25,9 @@ async function carregar() {
   el('carregamento').hidden = true;
   el('consultar').disabled = false;
   el('inicio').disabled = el('fim').disabled = false;
+  // Erro de preenchimento aparece no próprio campo, não na caixa de falha com "Tentar novamente".
   try { validarPeriodo(el('inicio').value, el('fim').value); }
-  catch (erro) { erroConsulta(erro.message); return; }
+  catch (erro) { el('erro').hidden = true; avisarNoCampo(/31 dias/.test(erro.message) ? el('inicio') : el('fim'), erro.message); return; }
   const inicio = el('inicio').value, fim = el('fim').value;
   const atual = new AbortController();
   requisicao = atual;

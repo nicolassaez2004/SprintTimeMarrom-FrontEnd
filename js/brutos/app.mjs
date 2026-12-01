@@ -84,7 +84,7 @@ async function carregarCatalogo() {
     if (consulta !== atual || atual.signal.aborted) return;
     catalogo = dados;
     el('resumo-catalogo').textContent = `${numero(dados.total)} ${dados.total === 1 ? 'dia disponível' : 'dias disponíveis'} para download`;
-    el('dias-disponiveis').innerHTML = dados.datas.map(arquivo => `<button class="available-day" type="button" data-dia="${arquivo.data}" aria-pressed="false"><span><strong>${h(dataCurta(arquivo.data))}/${arquivo.data.slice(0, 4)} <small>${h(diaSemana(arquivo.data))} · ${h(numero(arquivo.registros))} registros</small></strong></span><span aria-hidden="true">↗</span></button>`).join('');
+    el('dias-disponiveis').innerHTML = dados.datas.map(arquivo => `<button class="available-day" type="button" data-dia="${arquivo.data}" aria-pressed="false"><span><strong>${h(dataCurta(arquivo.data))}/${arquivo.data.slice(0, 4)} <small>${h(diaSemana(arquivo.data))} · ${h(numero(arquivo.registros))} registros</small></strong></span><span aria-hidden="true">›</span></button>`).join('');
     el('catalogo-vazio').hidden = dados.datas.length > 0;
     el('origem-catalogo').textContent = `Fonte: ${dados.fonte} · Licença: ${dados.licenca}`;
     el('dicionario-original').href = dados.dicionario;
