@@ -6,10 +6,19 @@ export const INTERVALO_CONSULTA_MS = 10_000;
 export function descreverUltimaColeta(ultimaColetaEm, agoraMs = Date.now()) {
   const defasagem = calcularDefasagemSegundos(ultimaColetaEm, agoraMs);
   if (defasagem === null) return { texto: 'Sem coleta registrada', desatualizada: true };
-  const hora = new Date(Date.parse(ultimaColetaEm)).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const instante = new Date(Date.parse(ultimaColetaEm));
+  const hora = instante.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' });
   const desatualizada = defasagem > LIMITE_DEFASAGEM_SEGUNDOS;
-  const idade = defasagem < 60 ? `${Math.floor(defasagem)} s` : `${Math.floor(defasagem / 60)} min`;
-  return { texto: `Última coleta às ${hora} (há ${idade})${desatualizada ? ' · coleta atrasada' : ''}`, desatualizada };
+  // Idade na unidade que a pessoa usa: segundos, minutos, horas ou dias (nunca "há 5343 min").
+  const minutos = Math.floor(defasagem / 60), horas = Math.floor(minutos / 60), dias = Math.floor(horas / 24);
+  const idade = defasagem < 60 ? `${Math.floor(defasagem)} s`
+    : minutos < 60 ? `${minutos} min`
+      : horas < 24 ? `${horas} h`
+        : `${dias} ${dias === 1 ? 'dia' : 'dias'}`;
+  // Coleta de outro dia: a hora sozinha confunde, então vai junto a data.
+  const quando = horas < 24 ? `às ${hora}`
+    : `em ${instante.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' })} às ${hora.slice(0, 5)}`;
+  return { texto: `Última coleta ${quando} (há ${idade})${desatualizada ? ' · coleta atrasada' : ''}`, desatualizada };
 }
 
 export function calcularDefasagemSegundos(coletadoEm, exibidoEmMs = Date.now()) {
