@@ -10,10 +10,22 @@ from urllib.parse import unquote, urlsplit
 
 
 RAIZ = Path(__file__).resolve().parent
-PAGINAS = {"/", "/index.html", "/qualidade.html", "/acervo.html", "/mapa.html", "/brutos.html", "/series.html", "/indicadores-mapa.html", "/saude.html"}
+# Lista fechada: só estas páginas são servidas. Página nova na raiz entra aqui
+# (tests/test_servidor.py falha se alguma ficar de fora).
+PAGINAS = {
+    "/",
+    "/index.html",
+    "/acervo.html",
+    "/associacoes.html",
+    "/brutos.html",
+    "/documentacao.html",
+    "/indicadores-mapa.html",
+    "/mapa.html",
+    "/qualidade.html",
+    "/saude.html",
+    "/series.html",
+}
 ARQUIVOS_PUBLICOS = {"/data/linhas-sptrans.json"}
-PAGINAS.add("/associacoes.html")  # US21-T04-FE
-PAGINAS.add("/documentacao.html")  # documentação pública (dados, coleta e API)
 ASSETS = {
     "assets": {".svg", ".png", ".jpg", ".webp", ".ico"},
     "css": {".css"},

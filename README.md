@@ -157,4 +157,7 @@ Cada página tem uma pasta em `js/` com a mesma divisão de responsabilidades
 | `js/<página>/cliente.mjs` | Chamadas HTTP ao backend |
 | `js/<página>/modelo.mjs` | Validação do contrato da API e regras de exibição |
 
-Páginas: `mapa`, `qualidade`, `acervo`, `brutos`, `series` e `mapa-indicadores`; estilos em `css/`.
+Páginas: `mapa`, `qualidade`, `acervo`, `brutos`, `series`, `mapa-indicadores`, `saude`, `relatorios` (página `associacoes.html`) e `documentacao`; estilos em `css/`.
+
+O `servidor.py` só entrega as páginas listadas em `PAGINAS`. Ao criar uma página nova na raiz,
+inclua o caminho nessa lista; `tests/test_servidor.py` acusa a página que ficar de fora.
