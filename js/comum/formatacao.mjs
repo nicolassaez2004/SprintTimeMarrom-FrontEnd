@@ -25,5 +25,8 @@ export const diaSemana = dia => new Intl.DateTimeFormat('pt-BR', { weekday: 'sho
 export const dataExtensa = dia => new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: FUSO }).format(new Date(`${dia}T12:00Z`));
 export function horario(instante, comData = false) {
   if (!instante) return 'Não registrado';
-  return new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...(comData ? { day: '2-digit', month: '2-digit' } : {}) }).format(new Date(instante));
+  // Data malformada vinda do backend não pode derrubar a tela inteira (Intl lança RangeError).
+  const data = new Date(instante);
+  if (!Number.isFinite(+data)) return 'Horário inválido';
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...(comData ? { day: '2-digit', month: '2-digit' } : {}) }).format(data);
 }
