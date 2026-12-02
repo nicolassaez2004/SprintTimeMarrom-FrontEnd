@@ -37,6 +37,14 @@ class ServidorTest(unittest.TestCase):
         with urllib.request.urlopen(self.base + "/js/mapa/app.mjs") as resposta:
             self.assertEqual(resposta.headers["Cache-Control"], "no-cache")
 
+    def test_todas_as_paginas_da_raiz_sao_servidas(self):
+        paginas = sorted(f"/{arquivo.name}" for arquivo in servidor.RAIZ.glob("*.html"))
+        self.assertTrue(paginas)
+        for caminho in paginas + ["/"]:
+            with self.subTest(caminho=caminho):
+                self.assertIn(caminho, servidor.PAGINAS)
+                self.assertEqual(self.status(caminho), 200)
+
     def test_arquivos_fora_da_lista_continuam_bloqueados(self):
         for caminho in ("/servidor.py", "/data/../servidor.py", "/data/inexistente.json", "/.git/config"):
             with self.subTest(caminho=caminho):
