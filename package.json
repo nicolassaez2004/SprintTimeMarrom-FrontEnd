@@ -1,0 +1,13 @@
+{
+  "name": "sprinttimemarrom-frontend",
+  "private": true,
+  "description": "Frontend do Observa SP",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test && python -m unittest tests/test_servidor.py",
+    "test:node": "node --test",
+    "test:servidor": "python -m unittest tests/test_servidor.py"
+  }
+}

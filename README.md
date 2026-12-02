@@ -56,7 +56,7 @@ Requer US23-T01 no backend; a branch T02B inclui a T02A.
 quando não há ciclo novo. Posições com mais de 60 s de coleta ficam âmbar, e a
 barra mostra a última coleta ("coleta atrasada" acima de 60 s). O filtro usa
 `data/linhas-sptrans.json`, cuja chave é a mesma `codigo_olho_vivo:sentido_olho_vivo` da API.
-Testes: `node --test tests/` e `python -m unittest tests/test_servidor.py`.
+Testes: `npm test` (ver [Testes](#testes)).
 
 ## US09-T02-FE — Dados brutos e dicionário
 
@@ -144,6 +144,19 @@ Verificações sintéticas, sem depender do Aiven/SPTrans: `node --test
  tests/mapa/atualizacao.test.mjs tests/qualidade.test.mjs`. Cobrem a medição da
 defasagem, coleta antiga/horário inválido, resposta fora de ordem/cancelamento
 e falha temporária. O teste não comprova disponibilidade real da fonte externa.
+
+## Testes
+
+Com Node 20+ e Python 3, sem `npm install`:
+
+| Comando | O que roda |
+| --- | --- |
+| `npm test` | As duas suítes abaixo |
+| `npm run test:node` | `node --test`: todos os `*.test.mjs` de `tests/` |
+| `npm run test:servidor` | `python -m unittest tests/test_servidor.py` |
+
+Para um arquivo só: `node --test tests/qualidade.test.mjs`. Não use `node --test tests/`:
+nas versões atuais do Node o argumento é lido como arquivo, e a pasta não é encontrada.
 
 ## Organização do código
 
