@@ -47,13 +47,13 @@
             <select id="line-color"><option value="">Todas as cores</option></select>
           </span>
         </label>
-        <label class="view-filter" for="map-view">
+        <!-- Chuva, Temperatura e Trânsito ocultos: ainda sem dados reais (falta o token do INMET
+             e o cálculo de velocidade por trecho no agendador). Para reativar, volte as opções
+             (chuva, temperatura, transito) e remova o hidden. O código em js/mapa continua pronto. -->
+        <label class="view-filter" for="map-view" hidden>
           <span class="select-label">Mostrar</span>
           <select id="map-view">
             <option value="onibus">Ônibus</option>
-            <option value="chuva">Chuva</option>
-            <option value="temperatura">Temperatura</option>
-            <option value="transito">Trânsito</option>
           </select>
         </label>
         <label class="moment-filter" id="moment-filter" for="map-moment" hidden>
