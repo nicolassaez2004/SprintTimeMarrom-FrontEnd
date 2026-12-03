@@ -168,7 +168,7 @@ form.addEventListener('submit', e => {
   const linha = campoLinha.value.trim();
   if (linha && catalogo && !linhaConhecida(catalogo, linha) && linhaAvisada !== linha) {
     linhaAvisada = linha;
-    avisarNoCampo(campoLinha, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver histórico.`);
+    avisarNoCampo(campoLinha, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver histórico.`, { liberarNoReenvio: true });
     return;
   }
   if (periodoInvertido(form.elements.inicio, form.elements.fim)) {

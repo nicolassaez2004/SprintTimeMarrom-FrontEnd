@@ -191,7 +191,7 @@ form.addEventListener('submit', e => {
   const campoLinha = form.elements.linha, linha = campoLinha.value.trim();
   if (linha && catalogo && !linhaConhecida(catalogo, linha) && linhaAvisada !== linha) {
     linhaAvisada = linha;
-    avisarNoCampo(campoLinha, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver no mapa.`);
+    avisarNoCampo(campoLinha, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver no mapa.`, { liberarNoReenvio: true });
     return;
   }
   if (periodoInvertido(form.elements.inicio, form.elements.fim)) {

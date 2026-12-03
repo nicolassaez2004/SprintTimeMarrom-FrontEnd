@@ -56,7 +56,7 @@ export function instalarRanking() {
     const campo = form.elements.linha, linha = campo?.value.trim() ?? '';
     if (linha && catalogo && !linhaConhecida(catalogo, linha) && linhaAvisada !== linha) {
       linhaAvisada = linha;
-      avisarNoCampo(campo, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver ranking.`);
+      avisarNoCampo(campo, `${mensagemLinhaDesconhecida(catalogo, linha)} Para consultar mesmo assim, clique de novo em Ver ranking.`, { liberarNoReenvio: true });
       return;
     }
     void consultar();
