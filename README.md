@@ -1,5 +1,29 @@
 # SprintTimeMarrom
 
+Frontend do **Observa SP**, a auditoria cidadã dos ônibus de São Paulo do Time Marrom: o site
+público que mostra a frota ao vivo, os indicadores de serviço, a qualidade da coleta e os dados
+abertos. A arquitetura completa (coleta, banco, cálculo e API) está no README do
+[backend](https://github.com/nicolassaez2004/SprintTimeMarrom-BackEnd).
+
+- **Deploy público de demonstração:** http://54.234.175.195
+- **Vídeo de demonstração:** *link a adicionar depois do upload*.
+- **Rodar localmente:** com o backend em `http://127.0.0.1:5000`, `python servidor.py` e abrir
+  `http://127.0.0.1:5173`. O endereço da API fica em `js/comum/config.mjs`.
+- **Testes:** `node --test tests/` (Node 20+) e `python -m unittest tests/test_servidor.py`.
+- **Padrão visual e de navegação:** [docs/PADRAO-VISUAL.md](docs/PADRAO-VISUAL.md).
+
+| Tela | Página | Histórias |
+|---|---|---|
+| Ônibus ao vivo | `mapa.html` (também na página inicial) | US22 |
+| Histórico por linha e ranking mensal | `series.html` | US23, US17, US18, US19, US25 |
+| Mapa de indicadores | `indicadores-mapa.html` | US24 |
+| Qualidade da coleta | `index.html#qualidade` | US13, US26 |
+| Baixar dados brutos e extração por linha | `brutos.html` | US09, US28 |
+| Acervo oficial | `index.html#acervo` | US05 |
+| Saúde da plataforma | `saude.html` | US30 |
+| Relatório de associações | `associacoes.html` | US21 |
+| Documentação pública | `documentacao.html` | US11 |
+
 ## Extração assíncrona de brutos (US28-T03B)
 
 Em **Dados brutos**, a seção **Extração por linha e período** envia o pedido,
